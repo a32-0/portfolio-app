@@ -2,157 +2,245 @@ import type { CaseStudy } from './types'
 
 export const whatsappLiverpool: CaseStudy = {
   slug: 'whatsapp-liverpool',
-  title: "Designing for the Customer, Not the Operation: Rethinking Liverpool's WhatsApp Channel",
-  subtitle:
-    'A channel built by operations, for operations. What happened when a designer started asking the right questions inside it.',
-  overview:
-    "Liverpool's WhatsApp channel handles over 30,000 customer sessions a day, one of the most trafficked digital touchpoints in Mexican retail. When I joined the team, the channel had been built by operations, for operations. It served internal workflows, not the person on the other end of the conversation. This case study isn't about one project. It's about what happens when a designer starts asking the right questions inside a system that wasn't built to welcome them.",
-  metrics: [
-    { value: '30,103', label: 'Daily sessions', delta: 'Average' },
-    { value: '77%', label: 'Containment rate', delta: 'Resolved without live agent' },
-    { value: '0.0%', label: 'Abandonment rate', delta: 'Target: 0.5%' },
-    { value: '90.4%', label: 'First contact resolution', delta: '9 in 10 without follow-up' },
+  number: '03',
+  product: 'WhatsApp Business Platform',
+  client: 'El Puerto de Liverpool',
+  dateline: 'Mid 2025',
+  topics: 'Conversational UX, Product Design, Content Design',
+  headline:
+    "Liverpool's WhatsApp channel no longer follows a script. It still speaks the language I designed for it.",
+  standfirst:
+    "In 2025 I was asked to review the channel's messages. I ended up designing its voice, its message patterns, and its design system, then used them to prototype a Gemini agent. When the channel became fully conversational, all of it went in.",
+  opening: [
+    'A rule-based chatbot can be fixed one flow at a time. An agent that writes its own replies has no flows to fix. What shapes how it talks is decided before it starts talking.',
   ],
+  summary: [
+    {
+      label: 'Role',
+      text: "Product Designer on Liverpool's digital customer experience team. In mid 2025 I designed the conversational foundations for the WhatsApp channel and was the only designer on its Gemini proof of concept.",
+    },
+    {
+      label: 'Problem',
+      text: "The channel spoke the operation's language. Messages the bot could not understand were the most common way a conversation started and the most common way it ended.",
+    },
+    {
+      label: 'What I designed',
+      text: 'A voice and tone guide, message patterns, a design system for WhatsApp screens in Figma, and the documentation to use them.',
+    },
+    {
+      label: 'Result',
+      text: "Liverpool's WhatsApp chat now runs on Gemini as a fully conversational agent. A teammate built it on top of everything I had designed, and it still sends messages I wrote.",
+    },
+  ],
+  metrics: [],
   sections: [
     {
       id: 'context',
       label: 'Context',
-      title: 'A channel built for the wrong person',
-      image: '/images/projects/whatsapp-liverpool/case-1.png',
-      body: [
-        "El Puerto de Liverpool is one of Mexico's largest retailers, with a sizable digital commerce operation and a growing base of store credit card holders. WhatsApp has become the main support channel: where customers go when there's a problem with an order, a question about their credit account, or they just need to reach a human.",
-        "The channel had self-service options for order tracking, credit account info, invoicing, and FAQs. But most of these had been designed by the operations team to reduce load on live agents, not to help customers actually solve their problem. That distinction matters more than it sounds. When someone reaches out about an order, their job isn't to navigate a menu. It's to fix the problem, fast. The channel, as it stood, was built for the first thing.",
-      ],
-      subsections: [
+      title: "A channel that spoke the operation's language",
+      blocks: [
         {
-          title: 'What the data said',
-          body: [
-            'The most-visited flows were order tracking and credit information, both high-intent, problem-driven. But NO_MATCH was the single most common entry and exit intent: nearly 29K sessions came in without a recognized intent, and over 37K left the same way.',
-            "That wasn't a technical gap. It meant the channel's language and the customer's language weren't speaking to each other.",
+          type: 'paragraph',
+          text: "El Puerto de Liverpool is one of Mexico's largest retailers, and WhatsApp is where its customers go when an order goes wrong or a charge looks unfamiliar. In 2025 the channel ran on a rule-based bot, and Operations had written most of its flows to take load off live agents.",
+        },
+        {
+          type: 'paragraph',
+          text: 'The bot only understood customers who used its words. Messages it could not understand were the most common way a conversation started and the most common way it ended: nearly 29,000 conversations opened with one, and more than 37,000 closed with one.',
+        },
+        {
+          type: 'paragraph',
+          text: "The numbers did not point to a technical gap. The channel and its customers were not speaking the same language. The Customer Experience team asked me to review the bot's messages, and rewriting them one by one would not have closed that gap. The channel needed a shared base that every message, and every future flow, could start from.",
+        },
+        {
+          type: 'metrics',
+          metrics: [
+            {
+              value: 'Nearly 29K',
+              label: 'Conversations that opened with a message the bot did not understand, 2025',
+            },
+            { value: 'Over 37K', label: 'Conversations that closed with one, 2025' },
           ],
         },
       ],
     },
     {
-      id: 'origin',
-      label: 'How I got here',
-      title: 'From copywriter to cell member',
-      body: [
-        "I didn't start as a product designer on this channel. The Customer Experience team asked me to review their messages, closer to content editing than UX design. A narrow ask with what looked like limited scope.",
-        "I could have just done what was asked. Instead I started reading the flows as a designer would. The more I read, the more I noticed: messages with no structure, flows built around operational logic, friction that gave the user nothing back. I started flagging patterns instead of just fixing copy.",
-        "The CX team leaned into it. We started working like a product cell before we officially were one: running our own sprints, writing our own user stories, holding ceremonies with no Scrum Master. Two sprints in, a director saw what was happening and made it official. I stayed because I'd found something genuinely interesting: designing without a traditional interface, using language itself as the material.",
-      ],
-    },
-    {
-      id: 'tension',
-      label: 'Core tension',
-      title: 'User-first vs. operation-first',
-      image: '/images/projects/whatsapp-liverpool/case-2.png',
-      body: [
-        "The most important design problem on this channel had nothing to do with visuals.",
-        "Every flow I inherited ran on the same logic: make it easier for the operation. Reduce agent load, cut handling time, sort customer queries into predictable buckets. Reasonable goals on their own, except they'd become the only goals. What the customer actually experienced was an afterthought at best.",
-        "It clicked for me while redesigning a flow for logistics complaints. The business requirement was basically a multi-step form before a customer could even reach an agent. For someone whose package hasn't shown up, this isn't a form-filling moment. It's urgent and it's emotional. The form was built to help operations categorize complaints. It did nothing to help the customer feel heard.",
-        "Once I saw it there, I started spotting the same pattern everywhere, and I brought it to my product owner and team lead. Not framed as \"this is wrong,\" but as \"here's what the customer is actually trying to do, and here's how the current design gets in the way.\" JTBD gave me a clean way to make that case.",
-      ],
-      subsections: [
+      id: 'foundations',
+      label: 'Foundations',
+      title: 'A base every message starts from',
+      blocks: [
         {
-          title: 'A specific battle: the authentication debate',
-          body: [
-            'One of the more contentious discussions I got pulled into was about authentication for unidentified customers. The operations team wanted to drop a security code step, arguing it created friction for agents and customers alike.',
-            "My position was that this call didn't belong to operations. Liverpool has a security team whose job is exactly this kind of decision. What operations wanted was shaped by their own operational pain, not a real risk assessment. Pushing the decision to the right stakeholder wasn't me blocking things. It was just how product decisions should work.",
-          ],
+          type: 'paragraph',
+          text: 'The voice and tone guide defines who the channel is when it talks: classic and reserved but approachable, warm and professional without being too casual, more cautious than energetic, and customer-centered while still sounding institutional. The tone shifts with the moment, so a delivery update and an unrecognized charge do not sound the same.',
         },
         {
-          title: 'A missed opportunity: contextual help buttons',
-          body: [
-            'The app\'s order detail and credit movement views had contextual buttons: "Help with my order" and "Help with my unrecognized charge." Both opened a generic WhatsApp greeting with no context carried over.',
-            "My proposal was simple: if the button lives on the order detail screen, the system already knows the order, the customer, and their situation. Pass that into the conversation. The pushback was real: it would need coordination across several product cells, and the timeline didn't allow for it. The idea got shelved. I bring it up not as a failure but as an example of thinking that outran what the org could actually pull off at the time.",
-          ],
-        },
-      ],
-    },
-    {
-      id: 'work',
-      label: 'The work',
-      title: 'Designing conversations at scale',
-      image: '/images/projects/whatsapp-liverpool/case-3.png',
-      body: [
-        'Over five sprints and several epics, the cell redesigned and automated flows that used to need a live agent. This was continuous improvement, not a big-bang redesign, so every decision had to hold up against sprint priorities, business constraints, and technical dependencies.',
-      ],
-      subsections: [
-        {
-          title: 'How I approach conversational design',
-          body: [
-            "Without a visual interface, language is the design material, and it's a lot harder to prototype than a screen.",
-          ],
-          items: [
-            'Start with the functional brief, then separate the business requirement from the actual user need. They rarely match.',
-            'Map the conversation at a high level before jumping to fidelity. Diagramming saves time and catches edge cases while they\'re still cheap to fix.',
-            "Use JTBD as a lens: what is this person actually trying to get done right now, and what would make this moment feel resolved?",
-            'Validate with Maze for structured testing, and keep talking to agents, who see exactly where customers get stuck.',
-            'Match research depth to impact. Not every flow needs a full research cycle, but skipping it should be a decision, not a default.',
-          ],
-        },
-        {
-          title: 'Constraints I worked within honestly',
-          body: [
-            "The channel had no dedicated analytics setup. Quantum Metric covered the broader e-commerce ecosystem, but WhatsApp ran separately, which made it hard to measure the impact of individual flow changes with any precision.",
-            "I also made tradeoffs on my own process. The channel's design system, message pattern library, and conversational guidelines all exist, but none are as complete as I'd like. In a continuous-improvement environment with tight sprints, some craft debt builds up.",
-          ],
-        },
-      ],
-    },
-    {
-      id: 'ai',
-      label: 'Conversational AI',
-      title: 'The next layer: conversational AI with Google',
-      image: '/images/projects/whatsapp-liverpool/case-4.png',
-      body: [
-        'While the cell kept iterating on the existing flow-based setup, Liverpool started exploring something bigger: replacing the rule-based chatbot with a Gemini-powered conversational agent. Google brought the technology. I was the only designer in the room.',
-        "My contribution to the proof of concept included a content guide defining the agent's voice, tone, and response principles; prompt design shaping how the agent behaved across different intents and emotional states; scenario-based message examples for the most critical flows (order issues, credit inquiries, escalation paths); and UX recommendations on conversation structure, fallback handling, and the handoff between automated and live agent experiences.",
-      ],
-    },
-    {
-      id: 'impact',
-      label: 'Impact',
-      title: 'Impact',
-      body: [
-        "Measuring design impact in a continuous-improvement environment, without a dedicated analytics stack, means being honest about what can and can't actually be attributed to the work.",
-      ],
-      subsections: [
-        {
-          title: 'Channel metrics, April 2026',
-          body: [
-            'The channel metrics from April 2026 tell a consistent story about what happens when conversational design gets treated seriously:',
-          ],
-          items: [
-            '77% containment rate. 3 in 4 sessions resolved without a live agent.',
-            '90.3% first response rate against a 90% target, meeting the responsiveness commitment.',
-            "0.0% abandonment rate against a 0.5% target. Effectively no customers leaving before getting a response, which is the clearest sign the flows are actually holding people rather than losing them.",
-            '90.4% first contact resolution. 9 in 10 interactions resolved without a follow-up.',
-            'Average resolution time of 2:04 minutes, fast enough to match or beat live agent handling time in many cases.',
-          ],
+          type: 'figure',
+          figure: {
+            number: 1,
+            title: 'Content guide  ·  Voice personality',
+            caption:
+              'Voice personality, from the content guide I wrote in 2025. Rebuilt here with the Spanish original and an English translation.',
+            content: {
+              kind: 'notes',
+              groups: [
+                {
+                  lines: [
+                    {
+                      text: 'Clásica y reservada, pero accesible.',
+                      translation: 'Classic and reserved, but approachable.',
+                    },
+                    {
+                      text: 'Cálida y profesional, sin ser excesivamente casual.',
+                      translation: 'Warm and professional, without being too casual.',
+                    },
+                    {
+                      text: 'Más precavida que enérgica.',
+                      translation: 'More cautious than energetic.',
+                    },
+                    {
+                      text: 'Centrada en el cliente, sin dejar de sonar institucional.',
+                      translation: 'Customer-centered, while still sounding institutional.',
+                    },
+                  ],
+                },
+                {
+                  heading: '✓  Right',
+                  lines: [
+                    {
+                      text: 'Hola, Carlos.\n\nTu tarjeta se activó con éxito. Ya puedes comenzar a usarla.\n\n¿Puedo ayudarte con algo más? 😊',
+                      translation:
+                        'Hi, Carlos. Your card was activated successfully. You can start using it now. Can I help you with anything else?',
+                    },
+                  ],
+                },
+                {
+                  heading: '✕  Wrong',
+                  lines: [
+                    {
+                      text: '¡Hey Carlos! 🎉\n\nYa quedó tu tarjeta, ¡dale con todo!\n\nSi ocupas algo más, aquí andamos.',
+                      translation:
+                        "Hey Carlos! Your card's all set, go for it! If you need anything else, we're around.",
+                    },
+                  ],
+                },
+              ],
+            },
+          },
         },
         {
-          title: 'What the numbers reflect',
-          body: [
-            "The 0.0% abandonment rate is the one that means the most to me. Nobody was tracking or optimizing it before this team existed. Getting it to essentially zero is a direct result of flows that don't push people to give up.",
-            "For the first time, the channel's messages and interaction patterns were shaped by a designer, with real attention to clarity, cognitive load, and tone. The operations team's read on customer experience has genuinely shifted. Bringing in JTBD as a frame, documenting patterns, and running ongoing design reviews all fed into a broader understanding that designing for the user and designing for the operation aren't the same thing.",
-            "The cell itself got formalized because of the work that came before it existed. That's an organizational result, not just a design one.",
-          ],
+          type: 'paragraph',
+          text: 'Each trait rules something out. "Classic and reserved" means no slang, even where slang would sound closer to some customers. People write to this channel about money and missing orders, so I chose sounding trustworthy over sounding casual.',
+        },
+        {
+          type: 'paragraph',
+          text: 'Some of the rules every reply had to follow were not mine. Business and technical teams set them: limits on what the channel could do, and requirements the business would not bend on. They shape the experience as much as the voice does, but design does not own them. The foundations had to work inside them.',
+        },
+        {
+          type: 'paragraph',
+          text: 'Message patterns and a design system for WhatsApp screens in Figma mean anyone designing a flow starts from the same components. The documentation ties it together, so the base does not depend on me being in the room.',
+        },
+        {
+          type: 'figure',
+          figure: {
+            number: 2,
+            title: 'Invoicing flow  ·  WhatsApp Flows design system',
+            caption:
+              "Two screens from the invoicing flow I designed in 2025, built with the WhatsApp Flows design system I based on Meta's documentation.",
+            content: {
+              kind: 'images',
+              images: [
+                {
+                  label: 'Welcome message',
+                  src: '/images/projects/whatsapp-liverpool/fig-2-welcome.png',
+                  width: 548,
+                  height: 418,
+                },
+                {
+                  label: 'Purchase picker',
+                  src: '/images/projects/whatsapp-liverpool/fig-2-picker.png',
+                  width: 548,
+                  height: 416,
+                },
+              ],
+            },
+          },
         },
       ],
     },
     {
-      id: 'next',
-      label: 'What comes next',
-      title: 'What comes next',
-      body: [
-        "The Gemini migration changes the design problem at its root. Flow-based thinking gives way to intent-based thinking: what is the customer trying to get done, and how does the agent get them there no matter how they phrase it? The work ahead for the cell is carrying the principles from this project into a setup where the interaction model is no longer deterministic. It's a harder problem. It's also a more interesting one.",
-        "Liverpool's WhatsApp channel is also positioned to become more than a support line, reaching customers proactively at key moments: installation updates, warranty reminders, order milestones. Designing for that means treating the channel less like a helpdesk and more like an ongoing relationship.",
+      id: 'proof-of-concept',
+      label: 'Proof of concept',
+      title: 'Designing for a bot that writes its own replies',
+      blocks: [
+        {
+          type: 'paragraph',
+          text: 'Also in mid 2025, Liverpool tested a Gemini-powered agent to replace the rule-based bot. Google brought the technology, and I was the only designer on the proof of concept.',
+        },
+        {
+          type: 'paragraph',
+          text: "With a script, you design every message. With an agent, you design the conditions it writes under. I turned the content guide into the agent's system prompts, shaping how it behaved across different intents and emotional states. I wrote example conversations for the critical cases (order issues, credit questions, and escalation) and defined how the agent should recover when it misunderstands and when it should hand the customer to a person.",
+        },
+      ],
+    },
+    {
+      id: 'production',
+      label: 'Production',
+      title: 'Everything went in',
+      blocks: [
+        {
+          type: 'paragraph',
+          text: 'A teammate later took the project to production, did more research on conversational design, and built on the foundations, the design system, and the documentation, which were all ready.',
+        },
+        {
+          type: 'paragraph',
+          text: 'Today Liverpool\'s WhatsApp chat runs on Gemini and is fully conversational. Nobody scripts its replies anymore, yet when a customer asks for an invoice, the agent answers with the message I wrote for that flow in 2025. When someone asks how to pay "my insurance" without saying which one, it asks which one and lists the options. The old bot did not understand messages like that.',
+        },
+        {
+          type: 'figure',
+          figure: {
+            number: 3,
+            title: 'Invoicing  ·  Design and production',
+            caption:
+              'The invoicing message I designed in 2025, and the production agent in November 2026 opening with the same words. Below, it asks which insurance the customer means.',
+            content: {
+              kind: 'images',
+              images: [
+                {
+                  label: 'Designed, 2025',
+                  src: '/images/projects/whatsapp-liverpool/fig-3-designed.png',
+                  width: 548,
+                  height: 460,
+                },
+                {
+                  label: 'In production, November 2026',
+                  src: '/images/projects/whatsapp-liverpool/fig-3-production.png',
+                  width: 548,
+                  height: 460,
+                },
+              ],
+            },
+          },
+        },
+        {
+          type: 'paragraph',
+          text: 'I also shared the guide with my teammates. They adopted it, and they still ask me for it. Version 1.0 came out in May 2025, and I kept updating it after the proof of concept, through version 1.1.1 in October.',
+        },
+      ],
+    },
+    {
+      id: 'takeaway',
+      label: 'Takeaway',
+      title: 'Design what stays stable',
+      blocks: [
+        {
+          type: 'paragraph',
+          text: 'The channel had no measurement of its own, so I cannot put a number on this work. What I can show is that it lasted: the interaction model changed completely, and the foundations carried over whole.',
+        },
+        {
+          type: 'quote',
+          text: '"When you cannot predict what the product will say, you design how it should sound."',
+        },
       ],
     },
   ],
-  footnote:
-    'Metrics sourced from internal Looker Studio dashboards and Liverpool contact center KPI reports (April 2026). Channel performance data reflects the full WhatsApp operation across all use cases.',
+  footnote: 'Message figures from internal Looker Studio dashboards, 2025.',
 }

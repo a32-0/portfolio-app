@@ -18,8 +18,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   if (!cs) return {}
   const url = `/work/${cs.slug}`
   return {
-    title: cs.title,
-    description: cs.subtitle,
+    title: cs.product,
+    description: cs.standfirst,
     alternates: {
       canonical: url,
     },
@@ -28,14 +28,14 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       locale: 'en_US',
       url,
       siteName: SITE_NAME,
-      title: cs.title,
-      description: cs.subtitle,
+      title: cs.product,
+      description: cs.standfirst,
       images: OG_IMAGES,
     },
     twitter: {
       card: 'summary_large_image',
-      title: cs.title,
-      description: cs.subtitle,
+      title: cs.product,
+      description: cs.standfirst,
       images: [OG_IMAGE.url],
     },
   }

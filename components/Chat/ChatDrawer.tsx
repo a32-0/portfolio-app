@@ -1,6 +1,6 @@
 'use client'
 
-import { useEffect, useRef, useState } from 'react'
+import { Fragment, useEffect, useMemo, useRef, useState } from 'react'
 import { CHAT_NAME, CHAT_WELCOME_MESSAGE, INITIAL_SUGGESTIONS, LOADING_PHRASES } from '@/data/chatbot/ui'
 import type { ChatStream } from './useChatStream'
 import { useKeyboardInset } from './useKeyboardInset'
@@ -10,15 +10,22 @@ import UserMessage from './UserMessage'
 import BotMessage from './BotMessage'
 import SuggestionsList from './SuggestionsList'
 import ChatComposer from './ChatComposer'
+import SourceLinks from './SourceLinks'
+import type { ChatSource } from '@/lib/chatbot/site-content'
 
 type Props = {
   isOpen: boolean
   onClose: () => void
   chat: ChatStream
+  sources: ChatSource[]
 }
 
-export default function ChatDrawer({ isOpen, onClose, chat }: Props) {
+export default function ChatDrawer({ isOpen, onClose, chat, sources }: Props) {
   const { messages, suggestions, sendMessage, isLoading, error } = chat
+  const sourceLabels = useMemo(
+    () => new Map(sources.map((source) => [source.path, source.label])),
+    [sources],
+  )
   const panelRef = useRef<HTMLDivElement>(null)
   const keyboardInset = useKeyboardInset(panelRef, isOpen)
   const [input, setInput] = useState('')
@@ -82,13 +89,21 @@ export default function ChatDrawer({ isOpen, onClose, chat }: Props) {
               <UserMessage key={message.id}>{message.content}</UserMessage>
             ) : (
               message.content.length > 0 && (
-                <BotMessage
-                  key={message.id}
-                  className="text-chat-text whitespace-pre-wrap"
-                  isThinking={isLoading && message.id === lastMessage?.id}
-                >
-                  {message.content}
-                </BotMessage>
+                <Fragment key={message.id}>
+                  <BotMessage
+                    className="text-chat-text whitespace-pre-wrap"
+                    isThinking={isLoading && message.id === lastMessage?.id}
+                  >
+                    {message.content}
+                  </BotMessage>
+                  {message.sources && (
+                    <SourceLinks
+                      paths={message.sources}
+                      labels={sourceLabels}
+                      onNavigate={onClose}
+                    />
+                  )}
+                </Fragment>
               )
             ),
           )}

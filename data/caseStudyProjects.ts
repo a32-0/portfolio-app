@@ -1,3 +1,9 @@
+import type { CaseStudy } from './caseStudies/types'
+import { invoiceLiverpool } from './caseStudies/invoice-liverpool'
+import { connectLiverpool } from './caseStudies/connect-liverpool'
+import { whatsappLiverpool } from './caseStudies/whatsapp-liverpool'
+import { onkkosArchive } from './caseStudies/onkkos-archive'
+
 export type CaseStudyProject = {
   visible: boolean
   slug: string
@@ -8,36 +14,23 @@ export type CaseStudyProject = {
   cardSummary: string
 }
 
+function fromCaseStudy(caseStudy: CaseStudy, cover: string, visible: boolean): CaseStudyProject {
+  return {
+    visible,
+    slug: caseStudy.slug,
+    title: caseStudy.product,
+    cover,
+    cardCategory: caseStudy.product,
+    cardTitle: caseStudy.headline,
+    cardSummary: caseStudy.standfirst,
+  }
+}
+
 const allCaseStudyProjects: CaseStudyProject[] = [
-  {
-    visible: true,
-    slug: 'invoice-liverpool',
-    title: 'Invoicing',
-    cover: '/images/projects/invoice-liverpool/cover.png',
-    cardCategory: 'Invoicing Platform',
-    cardTitle: 'Redesigning a mission-critical invoicing journey used by 184K+ monthly users.',
-    cardSummary: 'Reducing average session time from 35 minutes to under 3 minutes.',
-  },
-  {
-    visible: true,
-    slug: 'connect-liverpool',
-    title: 'Connect',
-    cover: '/images/projects/connect-liverpool/cover.png',
-    cardCategory: 'Contact Center Sales Platform',
-    cardTitle:
-      "Designing Liverpool's next-generation sales tool for 40+ agents processing up to ~$3M MXN in daily revenue.",
-    cardSummary: 'From an undefined brief to a validated, production-ready system.',
-  },
-  {
-    visible: true,
-    slug: 'whatsapp-liverpool',
-    title: 'WhatsApp',
-    cover: '/images/projects/whatsapp-liverpool/cover.png',
-    cardCategory: 'WhatsApp Business Platform',
-    cardTitle:
-      'Transforming an agent-assisted support channel into a scalable self-service product serving ~29K daily users.',
-    cardSummary: 'Designed entirely without a traditional interface.',
-  },
+  fromCaseStudy(invoiceLiverpool, '/images/projects/invoice-liverpool/cover.png', true),
+  fromCaseStudy(connectLiverpool, '/images/projects/connect-liverpool/cover.png', true),
+  fromCaseStudy(whatsappLiverpool, '/images/projects/whatsapp-liverpool/cover.png', true),
+  fromCaseStudy(onkkosArchive, '/images/projects/onkkos-archive/cover.png', true),
 ]
 
 export const caseStudyProjects = allCaseStudyProjects.filter((project) => project.visible)

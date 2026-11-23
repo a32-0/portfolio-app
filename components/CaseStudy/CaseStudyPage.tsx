@@ -1,8 +1,9 @@
-import Image from 'next/image'
-import type { CaseStudy } from '@/data/caseStudies/types'
+import type { CaseStudy, CaseStudyBlock, CaseStudyMetric } from '@/data/caseStudies/types'
+import { CASE_STUDY_LABELS } from '@/data/caseStudies/labels'
 import { caseStudyProjects } from '@/data/caseStudyProjects'
 import Container from '@/components/Container'
 import Button from '@/components/ui/Button'
+import CaseStudyFigure from './CaseStudyFigure'
 import NextCaseStudyCard from './NextCaseStudyCard'
 import SectionNav from './SectionNav'
 
@@ -10,8 +11,67 @@ type Props = {
   caseStudy: CaseStudy
 }
 
+function Metrics({ metrics }: { metrics: CaseStudyMetric[] }) {
+  return (
+    <div className="grid grid-cols-2 gap-8 md:grid-cols-4">
+      {metrics.map((m) => (
+        <div key={m.label}>
+          <p className="mb-1 font-sans text-display-md font-bold text-primary">{m.value}</p>
+          <p className="text-tertiary">{m.label}</p>
+        </div>
+      ))}
+    </div>
+  )
+}
+
+function Block({ block }: { block: CaseStudyBlock }) {
+  switch (block.type) {
+    case 'paragraph':
+      return <p className="text-lg text-black">{block.text}</p>
+    case 'items':
+      return (
+        <dl className="space-y-6">
+          {block.items.map((item) => (
+            <div key={item.label}>
+              <dt className="mb-1 text-lg font-semibold text-black">{item.label}</dt>
+              <dd className="text-lg text-black">{item.text}</dd>
+            </div>
+          ))}
+        </dl>
+      )
+    case 'metrics':
+      return (
+        <div className="py-4">
+          <Metrics metrics={block.metrics} />
+        </div>
+      )
+    case 'figure':
+      return <CaseStudyFigure figure={block.figure} />
+    case 'quote':
+      return (
+        <blockquote className="my-10 border-l-[3px] border-primary pl-6 font-serif text-display-sm font-medium italic text-black">
+          {block.text}
+        </blockquote>
+      )
+  }
+}
+
 export default function CaseStudyPage({ caseStudy }: Props) {
-  const { slug, title, subtitle, overview, metrics, sections, footnote } = caseStudy
+  const {
+    slug,
+    number,
+    product,
+    client,
+    dateline,
+    topics,
+    headline,
+    standfirst,
+    opening,
+    summary,
+    metrics,
+    sections,
+    footnote,
+  } = caseStudy
 
   const navItems = sections.map((s) => ({ id: s.id, label: s.label }))
   const currentIndex = caseStudyProjects.findIndex((p) => p.slug === slug)
@@ -25,22 +85,40 @@ export default function CaseStudyPage({ caseStudy }: Props) {
         </div>
 
         <div className="mb-10 md:mb-16">
-          <h1 className="mb-4 font-serif text-display-lg italic text-black">{title}</h1>
-          <p className="text-xl text-tertiary">{subtitle}</p>
+          <div className="mb-4 text-tertiary">
+            <p>{number}</p>
+            <p className="font-medium text-black">{product}</p>
+            <p>{client}</p>
+            <p>{dateline}</p>
+            <p>{topics}</p>
+          </div>
+          <h1 className="mb-4 font-serif text-display-lg italic text-black">{headline}</h1>
+          <p className="text-xl text-tertiary">{standfirst}</p>
         </div>
 
-        <div className="mb-10 md:mb-16 border-t border-secondary pt-12">
-          <p className="text-lg tracking-normal text-black">{overview}</p>
-        </div>
-
-        <div className="mb-12 md:mb-20 grid grid-cols-2 gap-8 border-t border-secondary pt-12 md:grid-cols-4">
-          {metrics.map((m) => (
-            <div key={m.label}>
-              <p className="mb-1 font-sans text-display-md font-bold text-primary">{m.value}</p>
-              <p className="font-medium text-black">{m.label}</p>
-              {m.delta && <p className="mt-0.5 text-tertiary">{m.delta}</p>}
-            </div>
+        <div className="mb-10 md:mb-16 space-y-5 border-t border-secondary pt-12">
+          {opening.map((p, i) => (
+            <p key={i} className="text-lg tracking-normal text-black">
+              {p}
+            </p>
           ))}
+        </div>
+
+        <div className="mb-12 md:mb-20 border-t border-secondary pt-12">
+          <p className="mb-6 text-xl font-bold text-black">{CASE_STUDY_LABELS.summary}</p>
+          <dl className="grid gap-6 md:grid-cols-2">
+            {summary.map((item) => (
+              <div key={item.label}>
+                <dt className="mb-1 font-semibold text-black">{item.label}</dt>
+                <dd className="text-black">{item.text}</dd>
+              </div>
+            ))}
+          </dl>
+          {metrics.length > 0 && (
+            <div className="mt-12">
+              <Metrics metrics={metrics} />
+            </div>
+          )}
         </div>
 
         <div className="grid grid-cols-1 gap-12 md:grid-cols-[220px_1fr]">
@@ -56,73 +134,15 @@ export default function CaseStudyPage({ caseStudy }: Props) {
                 <h2 className="mb-8 font-serif text-display-md italic text-black">
                   {section.title}
                 </h2>
-
-                {section.body && (
-                  <div className="space-y-5">
-                    {section.body.map((p, i) => (
-                      <p key={i} className="text-lg text-black">
-                        {p}
-                      </p>
-                    ))}
-                  </div>
-                )}
-
-                {section.image &&
-                  (section.image !== 'placeholder' ? (
-                    <div className="my-10 w-full rounded-xl overflow-hidden bg-quaternary">
-                      <Image
-                        src={section.image}
-                        alt=""
-                        width={section.imageWidth ?? 1200}
-                        height={section.imageHeight ?? 800}
-                        sizes="(max-width: 768px) 100vw, (max-width: 1264px) 75vw, 932px"
-                        quality={90}
-                        className="w-full h-auto"
-                      />
-                    </div>
-                  ) : (
-                    <div className="my-10 w-full rounded-xl overflow-hidden bg-quaternary">
-                      <div className="flex aspect-video items-center justify-center">
-                        <span className="text-sm text-secondary">—</span>
-                      </div>
-                    </div>
+                <div className="space-y-5">
+                  {section.blocks.map((block, i) => (
+                    <Block key={i} block={block} />
                   ))}
-
-                {section.subsections && (
-                  <div className="mt-10 space-y-10">
-                    {section.subsections.map((sub) => (
-                      <div key={sub.title}>
-                        <h3 className="mb-4 text-xl font-semibold text-black">{sub.title}</h3>
-                        <div className="space-y-5">
-                          {sub.body.map((p, i) => (
-                            <p key={i} className="text-lg text-black">
-                              {p}
-                            </p>
-                          ))}
-                        </div>
-                        {sub.items && (
-                          <ul className="mt-6 space-y-3" role="list">
-                            {sub.items.map((item, i) => (
-                              <li key={i} className="flex gap-3 text-lg text-black">
-                                <span
-                                  aria-hidden
-                                  className="mt-2.5 h-1.5 w-1.5 shrink-0 rounded-full bg-primary"
-                                />
-                                <span className="">{item}</span>
-                              </li>
-                            ))}
-                          </ul>
-                        )}
-                      </div>
-                    ))}
-                  </div>
-                )}
+                </div>
               </section>
             ))}
 
-            {footnote && (
-              <p className="border-t border-secondary pt-8 text-sm text-tertiary">{footnote}</p>
-            )}
+            <p className="border-t border-secondary pt-8 text-sm text-tertiary">{footnote}</p>
           </div>
         </div>
 

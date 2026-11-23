@@ -1,7 +1,7 @@
 'use client'
 
 import type { MouseEvent } from 'react'
-import { useCallback, useEffect, useState } from 'react'
+import { useCallback, useEffect, useMemo, useState } from 'react'
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 import { navLinks } from '@/data/navigation'
@@ -13,6 +13,7 @@ import { CloseIcon, MenuIcon } from '@/components/ui/icons'
 import Container from '@/components/Container'
 import ChatDrawer from '@/components/Chat/ChatDrawer'
 import { useChatStream } from '@/components/Chat/useChatStream'
+import type { ChatSource } from '@/lib/chatbot/site-content'
 import { useSiteNav } from '@/components/SiteNavProvider'
 import { ANALYTICS_EVENTS } from '@/data/analytics'
 import { trackEvent } from '@/lib/analytics'
@@ -24,12 +25,20 @@ import MobileMenu from './MobileMenu'
 
 const WORK_HREF = '/#work'
 
-export default function Navigation() {
+type Props = {
+  chatSources: ChatSource[]
+}
+
+export default function Navigation({ chatSources }: Props) {
   const pathname = usePathname()
   const [isMenuOpen, setIsMenuOpen] = useState(false)
   const [isChatOpen, setIsChatOpen] = useState(false)
   const [isLogoHovered, setIsLogoHovered] = useState(false)
-  const chat = useChatStream()
+  const allowedSources = useMemo(
+    () => new Set(chatSources.map((source) => source.path)),
+    [chatSources]
+  )
+  const chat = useChatStream(allowedSources)
   const { isWorkDark, setActiveWorkView } = useSiteNav()
 
   const isOverlayOpen = isMenuOpen || isChatOpen
@@ -147,7 +156,12 @@ export default function Navigation() {
         onClose={() => setIsMenuOpen(false)}
       />
 
-      <ChatDrawer isOpen={isChatOpen} onClose={() => setIsChatOpen(false)} chat={chat} />
+      <ChatDrawer
+        isOpen={isChatOpen}
+        onClose={() => setIsChatOpen(false)}
+        chat={chat}
+        sources={chatSources}
+      />
     </nav>
   )
 }
