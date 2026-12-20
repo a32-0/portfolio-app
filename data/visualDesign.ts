@@ -53,7 +53,7 @@ const allVisualDesignItems: VisualDesignItem[] = [
   {
     visible: true,
     id: 'cyberpuerta',
-    title: 'CyberPuerta',
+    title: 'Cyberpuerta',
     image: '/images/projects/cyberpuerta/cover.png',
     width: 2880,
     height: 2780,
