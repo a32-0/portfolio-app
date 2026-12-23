@@ -1,6 +1,7 @@
 import type { Metadata } from 'next'
 import { notFound } from 'next/navigation'
 import { getCaseStudy, caseStudies } from '@/data/caseStudies'
+import { getStory } from '@/data/stories'
 import CaseStudyPage from '@/components/CaseStudy/CaseStudyPage'
 import { OG_IMAGE, OG_IMAGES, SITE_NAME } from '@/data/metadata'
 
@@ -44,6 +45,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 export default async function WorkPage({ params }: Props) {
   const { slug } = await params
   const cs = getCaseStudy(slug)
-  if (!cs) notFound()
-  return <CaseStudyPage caseStudy={cs} />
+  const story = getStory(slug)
+  if (!cs || !story) notFound()
+  return <CaseStudyPage caseStudy={cs} story={story} />
 }

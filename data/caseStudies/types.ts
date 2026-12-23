@@ -26,15 +26,23 @@ export type CaseStudyNoteGroup = {
   note?: string
 }
 
+export type CaseStudyTableCell = string | { text: string; translation: string }
+
 export type CaseStudyFigureContent =
+  | { kind: 'pending' }
   | { kind: 'images'; images: CaseStudyImage[] }
-  | { kind: 'table'; columns: string[]; rows: string[][] }
+  | {
+      kind: 'table'
+      note?: string
+      columns: CaseStudyTableCell[]
+      rows: CaseStudyTableCell[][]
+    }
   | { kind: 'bars'; bars: { label: string; value: number }[] }
   | { kind: 'notes'; groups: CaseStudyNoteGroup[] }
 
 export type CaseStudyFigure = {
   number: number
-  title: string
+  title?: string
   caption: string
   content: CaseStudyFigureContent
 }
@@ -55,7 +63,6 @@ export type CaseStudySection = {
 
 export type CaseStudy = {
   slug: string
-  number: string
   product: string
   client: string
   dateline: string
@@ -72,4 +79,6 @@ export type CaseStudy = {
 export type CaseStudyLabels = {
   summary: string
   figure: string
+  sectionNav: string
+  sectionCount: (current: number, total: number) => string
 }

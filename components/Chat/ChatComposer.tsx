@@ -13,11 +13,17 @@ type Props = {
   focusTrigger: boolean
 }
 
-export default function ChatComposer({ value, onChange, onSubmit, isLoading, focusTrigger }: Props) {
+export default function ChatComposer({
+  value,
+  onChange,
+  onSubmit,
+  isLoading,
+  focusTrigger,
+}: Props) {
   const inputRef = useRef<HTMLTextAreaElement>(null)
 
   useEffect(() => {
-    if (focusTrigger) inputRef.current?.focus()
+    if (focusTrigger && window.matchMedia('(pointer: fine)').matches) inputRef.current?.focus()
   }, [focusTrigger])
 
   useEffect(() => {
@@ -40,10 +46,10 @@ export default function ChatComposer({ value, onChange, onSubmit, isLoading, foc
   }
 
   return (
-    <div className="flex shrink-0 flex-col gap-1">
+    <div className="flex shrink-0 flex-col gap-2 pt-4">
       <form
         onSubmit={handleSubmit}
-        className="bg-chat-surface flex items-center gap-6 rounded-[30px] px-6 py-2 sm:min-h-20 sm:py-4"
+        className="bg-chat-surface focus-within:outline-chat-accent flex items-center gap-4 rounded-[32px] py-2 pr-2 pl-6 outline-2 -outline-offset-2 outline-transparent"
       >
         <textarea
           ref={inputRef}
@@ -52,22 +58,17 @@ export default function ChatComposer({ value, onChange, onSubmit, isLoading, foc
           onChange={(event) => onChange(event.target.value)}
           onKeyDown={handleKeyDown}
           placeholder={CHAT_INPUT_PLACEHOLDER}
+          aria-label={CHAT_INPUT_PLACEHOLDER}
           maxLength={1500}
-          className="text-chat-text placeholder:text-chat-text-dim max-h-42.75 flex-1 resize-none overflow-y-auto bg-transparent text-base outline-none sm:max-h-38.75"
+          className="text-chat-text placeholder:text-tertiary max-h-42.75 flex-1 resize-none overflow-y-auto bg-transparent text-base outline-none sm:max-h-38.75"
         />
-        <div className="flex shrink-0 items-end self-stretch sm:self-auto">
-          <IconButton
-            type="submit"
-            disabled={isLoading || !value.trim()}
-            label="Send message"
-            size="sm"
-            className="sm:h-12 sm:w-12"
-          >
+        <div className="flex shrink-0 items-end self-stretch">
+          <IconButton type="submit" disabled={isLoading || !value.trim()} label="Send message">
             <ArrowUpIcon />
           </IconButton>
         </div>
       </form>
-      <p className="text-chat-text-dim text-center text-xs">{CHAT_DISCLAIMER}</p>
+      <p className="text-chat-text-muted text-center text-xs">{CHAT_DISCLAIMER}</p>
     </div>
   )
 }

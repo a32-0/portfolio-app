@@ -1,29 +1,31 @@
-import Link from 'next/link'
 import type { NavLink } from '@/data/navigation'
 
 type NavLinksProps = {
   links: NavLink[]
   variant: 'desktop' | 'mobile'
-  onNavigate: (href: string) => void
+  onNavigate?: () => void
 }
 
 const VARIANT_CLASS: Record<NavLinksProps['variant'], string> = {
-  desktop: 'hidden md:inline link-hover-underline hover:opacity-70',
-  mobile: 'py-2 text-3xl link-hover-underline hover:opacity-70',
+  desktop: 'hidden p-4 link-hover-underline hover:opacity-70 md:inline',
+  mobile:
+    'text-[2.75rem] leading-[1.1] font-medium tracking-[-0.03em] link-hover-underline hover:opacity-70',
 }
 
 export default function NavLinks({ links, variant, onNavigate }: NavLinksProps) {
   return (
     <>
       {links.map((link) => (
-        <Link
+        <a
           key={link.label}
           href={link.href}
-          onClick={() => onNavigate(link.href)}
+          target="_blank"
+          rel="noreferrer"
+          onClick={onNavigate}
           className={VARIANT_CLASS[variant]}
         >
-          {link.label}
-        </Link>
+          {link.label} ↗
+        </a>
       ))}
     </>
   )

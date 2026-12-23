@@ -2,8 +2,7 @@ import './globals.css'
 import type { Metadata, Viewport } from 'next'
 import Header from '@/components/Header'
 import FooterSection from '@/components/FooterSection'
-import SiteNavProvider from '@/components/SiteNavProvider'
-import { Inter, Roboto_Mono, Lora } from 'next/font/google'
+import { Inter, Lora } from 'next/font/google'
 import Script from 'next/script'
 import { UMAMI_SRC, UMAMI_WEBSITE_ID } from '@/data/analytics'
 import { OG_IMAGE, OG_IMAGES, SITE_DESCRIPTION, SITE_NAME, SITE_URL } from '@/data/metadata'
@@ -15,15 +14,11 @@ const inter = Inter({
   variable: '--font-inter',
 })
 
-const robotoMono = Roboto_Mono({
-  subsets: ['latin'],
-  variable: '--font-roboto-mono',
-})
-
 const lora = Lora({
   subsets: ['latin'],
   style: ['normal', 'italic'],
   variable: '--font-lora',
+  preload: false,
 })
 
 export const metadata: Metadata = {
@@ -102,17 +97,11 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html
-      lang="en"
-      data-scroll-behavior="smooth"
-      className={`${inter.variable} ${robotoMono.variable} ${lora.variable}`}
-    >
+    <html lang="en" data-scroll-behavior="smooth" className={`${inter.variable} ${lora.variable}`}>
       <body>
-        <SiteNavProvider>
-          <Header />
-          {children}
-          <FooterSection />
-        </SiteNavProvider>
+        <Header />
+        {children}
+        <FooterSection />
         {process.env.NODE_ENV === 'production' && (
           <Script src={UMAMI_SRC} data-website-id={UMAMI_WEBSITE_ID} />
         )}

@@ -2,15 +2,14 @@ import type { CaseStudy } from './types'
 
 export const whatsappLiverpool: CaseStudy = {
   slug: 'whatsapp-liverpool',
-  number: '03',
-  product: 'WhatsApp Business Platform',
+  product: 'WhatsApp Chatbot',
   client: 'El Puerto de Liverpool',
   dateline: 'Mid 2025',
   topics: 'Conversational UX, Product Design, Content Design',
   headline:
     "Liverpool's WhatsApp channel no longer follows a script. It still speaks the language I designed for it.",
   standfirst:
-    "In 2025 I was asked to review the channel's messages. I ended up designing its voice, its message patterns, and its design system, then used them to prototype a Gemini agent. When the channel became fully conversational, all of it went in.",
+    "In 2025 I was asked to review the channel's messages.\nI ended up designing its voice, its message patterns, and its design system, then used them to prototype a Gemini agent. When the channel became fully conversational, all of it went in.",
   opening: [
     'A rule-based chatbot can be fixed one flow at a time. An agent that writes its own replies has no flows to fix. What shapes how it talks is decided before it starts talking.',
   ],
@@ -35,8 +34,8 @@ export const whatsappLiverpool: CaseStudy = {
   metrics: [],
   sections: [
     {
-      id: 'context',
-      label: 'Context',
+      id: 'what-the-bot-didnt-understand',
+      label: "What the bot didn't understand",
       title: "A channel that spoke the operation's language",
       blocks: [
         {
@@ -58,19 +57,26 @@ export const whatsappLiverpool: CaseStudy = {
               value: 'Nearly 29K',
               label: 'Conversations that opened with a message the bot did not understand, 2025',
             },
-            { value: 'Over 37K', label: 'Conversations that closed with one, 2025' },
+            {
+              value: 'Over 37K',
+              label: 'Conversations that closed with one, 2025',
+            },
           ],
         },
       ],
     },
     {
-      id: 'foundations',
-      label: 'Foundations',
+      id: 'building-the-base',
+      label: 'Building the base',
       title: 'A base every message starts from',
       blocks: [
         {
           type: 'paragraph',
-          text: 'The voice and tone guide defines who the channel is when it talks: classic and reserved but approachable, warm and professional without being too casual, more cautious than energetic, and customer-centered while still sounding institutional. The tone shifts with the moment, so a delivery update and an unrecognized charge do not sound the same.',
+          text: 'So instead of rewriting the messages one by one, I wrote down how the channel should talk. It became a content guide for anyone writing for Liverpool and Suburbia, and the first thing it defines is the voice.',
+        },
+        {
+          type: 'paragraph',
+          text: 'The channel is classic and reserved but approachable, warm and professional without being too casual, more cautious than energetic, and customer-centered while still sounding institutional. The tone shifts with the moment, so a delivery update and an unrecognized charge do not sound the same.',
         },
         {
           type: 'figure',
@@ -88,14 +94,26 @@ export const whatsappLiverpool: CaseStudy = {
                       text: 'Clásica y reservada, pero accesible.',
                       translation: 'Classic and reserved, but approachable.',
                     },
+                  ],
+                },
+                {
+                  lines: [
                     {
                       text: 'Cálida y profesional, sin ser excesivamente casual.',
                       translation: 'Warm and professional, without being too casual.',
                     },
+                  ],
+                },
+                {
+                  lines: [
                     {
                       text: 'Más precavida que enérgica.',
                       translation: 'More cautious than energetic.',
                     },
+                  ],
+                },
+                {
+                  lines: [
                     {
                       text: 'Centrada en el cliente, sin dejar de sonar institucional.',
                       translation: 'Customer-centered, while still sounding institutional.',
@@ -132,16 +150,34 @@ export const whatsappLiverpool: CaseStudy = {
         },
         {
           type: 'paragraph',
-          text: 'Some of the rules every reply had to follow were not mine. Business and technical teams set them: limits on what the channel could do, and requirements the business would not bend on. They shape the experience as much as the voice does, but design does not own them. The foundations had to work inside them.',
-        },
-        {
-          type: 'paragraph',
-          text: 'Message patterns and a design system for WhatsApp screens in Figma mean anyone designing a flow starts from the same components. The documentation ties it together, so the base does not depend on me being in the room.',
+          text: 'Then I turned the guide into patterns a reply could be built from. A standard reply opens with context, gives the customer what they need to know, and ends with a next step. When the channel cannot do what the customer asks, the reply says what it can do, offers an alternative, and leaves the conversation open, instead of a bare "I can\'t".',
         },
         {
           type: 'figure',
           figure: {
             number: 2,
+            caption:
+              "Two message patterns from the content guide, with the guide's own examples in Spanish. Top, a standard reply: context, main content, next step. Bottom, a reply for requests the channel cannot handle: what it can do, an alternative, an open question.",
+            content: {
+              kind: 'images',
+              images: [
+                {
+                  src: '/images/projects/whatsapp-liverpool/fig-2-patterns.png',
+                  width: 1728,
+                  height: 2200,
+                },
+              ],
+            },
+          },
+        },
+        {
+          type: 'paragraph',
+          text: "For flows that needed screens, I built a design system for WhatsApp in Figma, based on Meta's documentation. The documentation ties it all together, so anyone designing a flow starts from the same components and the base does not depend on me being in the room.",
+        },
+        {
+          type: 'figure',
+          figure: {
+            number: 3,
             title: 'Invoicing flow  ·  WhatsApp Flows design system',
             caption:
               "Two screens from the invoicing flow I designed in 2025, built with the WhatsApp Flows design system I based on Meta's documentation.",
@@ -164,31 +200,39 @@ export const whatsappLiverpool: CaseStudy = {
             },
           },
         },
+        {
+          type: 'paragraph',
+          text: 'Other rules every reply had to follow were not mine. Business and technical teams set limits on what the channel could do and requirements the business would not bend on, and the foundations had to work inside them. Until then, everything I had built was written for people. The proof of concept was the first time it had to guide a model.',
+        },
       ],
     },
     {
-      id: 'proof-of-concept',
-      label: 'Proof of concept',
+      id: 'testing-it-on-an-agent',
+      label: 'Testing it on an agent',
       title: 'Designing for a bot that writes its own replies',
       blocks: [
         {
           type: 'paragraph',
-          text: 'Also in mid 2025, Liverpool tested a Gemini-powered agent to replace the rule-based bot. Google brought the technology, and I was the only designer on the proof of concept.',
+          text: 'In mid 2025, Liverpool tested a Gemini-powered agent to replace the rule-based bot. Google brought the technology, and I was the only designer on the proof of concept.',
         },
         {
           type: 'paragraph',
-          text: "With a script, you design every message. With an agent, you design the conditions it writes under. I turned the content guide into the agent's system prompts, shaping how it behaved across different intents and emotional states. I wrote example conversations for the critical cases (order issues, credit questions, and escalation) and defined how the agent should recover when it misunderstands and when it should hand the customer to a person.",
+          text: "With a script, you design every message. With an agent, you design the conditions it writes under, and I already had them written down. Google's team asked me to turn the content guide into the system prompts that would feed the agent directly. In them I shaped how it behaved across different intents and emotional states, wrote example conversations for the critical cases (order issues, credit questions and escalation), and defined how the agent should recover when it misunderstands and when it should hand the customer to a person.",
+        },
+        {
+          type: 'paragraph',
+          text: 'The prompts worked as written. The only adjustment stakeholders asked for was a warmer tone with customers. The guide kept growing after the test: version 1.0 had come out in May 2025, and I kept updating it through version 1.1.1 in October.',
         },
       ],
     },
     {
-      id: 'production',
-      label: 'Production',
-      title: 'Everything went in',
+      id: 'when-the-channel-changed',
+      label: 'When the channel changed',
+      title: 'The base was ready when it mattered',
       blocks: [
         {
           type: 'paragraph',
-          text: 'A teammate later took the project to production, did more research on conversational design, and built on the foundations, the design system, and the documentation, which were all ready.',
+          text: 'Later, when the channel moved to an agent for good, a teammate took the project to production. They did more research on conversational design and built on the foundations, the design system and the documentation, which were all ready.',
         },
         {
           type: 'paragraph',
@@ -197,7 +241,7 @@ export const whatsappLiverpool: CaseStudy = {
         {
           type: 'figure',
           figure: {
-            number: 3,
+            number: 4,
             title: 'Invoicing  ·  Design and production',
             caption:
               'The invoicing message I designed in 2025, and the production agent in November 2026 opening with the same words. Below, it asks which insurance the customer means.',
@@ -222,13 +266,13 @@ export const whatsappLiverpool: CaseStudy = {
         },
         {
           type: 'paragraph',
-          text: 'I also shared the guide with my teammates. They adopted it, and they still ask me for it. Version 1.0 came out in May 2025, and I kept updating it after the proof of concept, through version 1.1.1 in October.',
+          text: 'I had also shared the guide with my teammates. They adopted it, and they still ask me for it.',
         },
       ],
     },
     {
-      id: 'takeaway',
-      label: 'Takeaway',
+      id: 'what-lasted',
+      label: 'What lasted',
       title: 'Design what stays stable',
       blocks: [
         {

@@ -8,21 +8,27 @@ type ScrollLockSnapshot = {
   offset: number
 }
 
+const NAV_HEIGHT = 73
+
 export function useNavScroll(isOverlayOpen: boolean) {
   const [isScrolled, setIsScrolled] = useState(false)
-  const [isFooterVisible, setIsFooterVisible] = useState(false)
+  const [isOverFooter, setIsOverFooter] = useState(false)
   const scrollLock = useRef<ScrollLockSnapshot | null>(null)
 
   useEffect(() => {
     const onScroll = () => {
       if (scrollLock.current) return
       setIsScrolled(window.scrollY > 12)
-      const atBottom = window.innerHeight + window.scrollY >= document.body.scrollHeight - 50
-      setIsFooterVisible(atBottom)
+      const footer = document.getElementById('footer')
+      setIsOverFooter(!!footer && footer.getBoundingClientRect().top <= NAV_HEIGHT)
     }
     onScroll()
     window.addEventListener('scroll', onScroll, { passive: true })
-    return () => window.removeEventListener('scroll', onScroll)
+    window.addEventListener('resize', onScroll)
+    return () => {
+      window.removeEventListener('scroll', onScroll)
+      window.removeEventListener('resize', onScroll)
+    }
   }, [])
 
   const release = (restoreScroll: boolean) => {
@@ -59,5 +65,5 @@ export function useNavScroll(isOverlayOpen: boolean) {
     return () => release(true)
   }, [isOverlayOpen])
 
-  return { isScrolled, isFooterVisible, release }
+  return { isScrolled, isOverFooter, release }
 }

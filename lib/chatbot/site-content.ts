@@ -1,23 +1,22 @@
 import { caseStudies } from '@/data/caseStudies'
-import type { CaseStudy, CaseStudyBlock, CaseStudyFigure } from '@/data/caseStudies/types'
-import { caseStudyProjects } from '@/data/caseStudyProjects'
+import type {
+  CaseStudy,
+  CaseStudyBlock,
+  CaseStudyFigure,
+  CaseStudyTableCell,
+} from '@/data/caseStudies/types'
 import { aboutSection, type Paragraph } from '@/data/about'
 import { hero } from '@/data/hero'
 import { visualDesignItems } from '@/data/visualDesign'
 
 export type ChatSource = { path: string; label: string }
 
-function visibleCaseStudies(): CaseStudy[] {
-  const visible = new Set(caseStudyProjects.map((p) => p.slug))
-  return caseStudies.filter((cs) => visible.has(cs.slug))
-}
-
 function sectionPath(slug: string, id?: string) {
   return id ? `/work/${slug}#${id}` : `/work/${slug}`
 }
 
 export function getChatSources(): ChatSource[] {
-  return visibleCaseStudies().flatMap((cs) => [
+  return caseStudies.flatMap((cs) => [
     { path: sectionPath(cs.slug), label: cs.product },
     ...cs.sections.map((s) => ({
       path: sectionPath(cs.slug, s.id),
@@ -32,14 +31,24 @@ function paragraphText(paragraph: Paragraph) {
     : paragraph.map((part) => (typeof part === 'string' ? part : part.text)).join('')
 }
 
+function cellText(cell: CaseStudyTableCell) {
+  return typeof cell === 'string' ? cell : cell.text
+}
+
 function figureText(figure: CaseStudyFigure): string[] {
-  const lines = [`Figure ${figure.number}, "${figure.title}": ${figure.caption}`]
+  const title = figure.title ? `, "${figure.title}"` : ''
+  const lines = [`Figure ${figure.number}${title}: ${figure.caption}`]
   const { content } = figure
+  if (content.kind === 'pending') return lines
   if (content.kind === 'images') {
     content.images.forEach((image) => lines.push(`- Image${image.label ? `: ${image.label}` : ''}`))
   } else if (content.kind === 'table') {
     content.rows.forEach((row) =>
-      lines.push(`- ${row.map((cell, i) => `${content.columns[i]}: ${cell}`).join('; ')}`)
+      lines.push(
+        row.length === 1
+          ? `- ${cellText(row[0])}`
+          : `- ${row.map((cell, i) => `${cellText(content.columns[i])}: ${cellText(cell)}`).join('; ')}`
+      )
     )
   } else if (content.kind === 'bars') {
     content.bars.forEach((bar) => lines.push(`- ${bar.label}: ${bar.value}`))
@@ -102,8 +111,10 @@ export function getSiteContent(): string {
   return [
     '## Home page',
     '',
-    `Headline: ${hero.title.serif}${hero.title.sans}`,
-    `Subtitle: ${hero.subtitle}`,
+    hero.greeting,
+    `Headline: ${hero.headline}`,
+    hero.intro,
+    ...hero.timeline.map((entry) => `- ${entry.role}, ${entry.company}, ${entry.dates}`),
     '',
     '## About page',
     '',
@@ -113,11 +124,11 @@ export function getSiteContent(): string {
     '',
     'These are the full case studies published on the site, written by Armando in the first person. Each section has a Source path.',
     '',
-    visibleCaseStudies().map(caseStudyText).join('\n\n'),
+    caseStudies.map(caseStudyText).join('\n\n'),
     '',
     '## Visual Design archive (titles only)',
     '',
-    'Shown on the site as a title and a cover image, with no written detail. Some titles share a name with a case study (Connect, Invoicing): the archive entry is only its visual piece.',
+    'Not on display on the site right now. Each piece is only a title and a cover image, with no written detail. Some titles share a name with a case study (Connect, Invoicing): the archive entry is only its visual piece.',
     ...visualDesignItems.map((item) => `- ${item.title}`),
   ].join('\n')
 }

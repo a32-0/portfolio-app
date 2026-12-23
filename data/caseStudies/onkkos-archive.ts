@@ -2,54 +2,65 @@ import type { CaseStudy } from './types'
 
 export const onkkosArchive: CaseStudy = {
   slug: 'onkkos-archive',
-  number: '04',
-  product: "Onkko's Archive",
+  product: 'Videogame Companion App',
   client: 'Personal project',
-  dateline: 'August to November 2026',
+  dateline: 'August 2026 to present',
   topics: 'Product Design, Content Design, AI-assisted development',
-  headline: 'Claude wrote the code for my Warframe app. I wrote the 92 rules it had to follow.',
+  headline: 'I designed the Warframe app I needed every time I came back to the game.',
   standfirst:
-    "Onkko's Archive went from a first brief to the Microsoft Store in two months. The code came fast. Keeping every product decision mine while an AI wrote that code took a written rule for each one.",
+    "Onkko's Archive tells returning players what they missed and what to do next. I made every product decision and directed Claude, which wrote the code. The app lost its platform the day it went live, then launched to players who didn't want AI near their accounts.",
   opening: [
-    'The first 32 rules started as comments I pinned on my own wireframes. On October 3, my 66 comments became rules, each tied to the spot it was pinned on. By November 19 there were 92, and every one was settled before its code.',
+    "I've played Warframe on and off for more than a decade, over 1,700 hours. Every time I come back after a break, there is so much new content that I don't know where to start. In August 2026 I began designing the app I wanted on those days.",
   ],
   summary: [
     {
       label: 'Role',
-      text: 'The only designer, and the owner of the product. I wrote the idea, the rules and the specs and designed every screen in Figma. Claude refined the wording and wrote the code, and I approved or rejected every change.',
+      text: 'Product owner and only designer. I decided what the app does, designed every screen and approved or rejected every change. Claude wrote the code.',
     },
     {
       label: 'Problem',
-      text: 'Warframe is an online action game with more than a decade of updates. Players who come back after a break find years of new content and no order to it, and the community wiki hands over the whole game at once.',
+      text: 'Players who return to Warframe find years of new content and no order to it.',
     },
     {
       label: 'Decision',
-      text: 'Write every requirement as a rule before any code, and make the Figma file the only source of truth, so the AI builds what was decided and nothing else.',
+      text: "Before going public, settle the design and the rules first and the code last. When the game's servers refused the web version, turn it into a desktop app.",
     },
     {
       label: 'Result',
-      text: "On the Microsoft Store since October 30, 2026. Eleven releases in 19 days, including a player's bug fixed in about two days.",
+      text: 'On the Microsoft Store since October 30, 2026, and still updated. A bug reported by a player was fixed in about two days.',
     },
   ],
   metrics: [
-    { value: '92', label: 'Business rules, 24 written after launch' },
-    { value: '55 days', label: 'First brief to first release' },
-    { value: '~2 days', label: 'Player report to shipped fix' },
-    { value: '12%', label: 'Bounce rate in launch week' },
+    {
+      value: '55 days',
+      label: 'First brief to first release',
+    },
+    {
+      value: '~2 days',
+      label: 'Player report to shipped fix',
+    },
+    {
+      value: '8 days',
+      label: "From the game's Tau update to the app",
+    },
   ],
   sections: [
     {
-      id: 'the-product',
-      label: 'The product',
-      title: 'Built for a player who keeps coming back',
+      id: 'lost-after-a-break',
+      label: 'Lost after a break',
+      title: 'The wiki had every answer except where to start',
       blocks: [
         {
           type: 'paragraph',
-          text: "I've played Warframe on and off for more than a decade, over 1,700 hours. Every time I come back after a break there's so much new content that I don't know where to start. I was the app's first user.",
+          text: "Warframe is an online action game with more than a decade of updates. The community wiki explains all of it, but it hands over the whole game at once. It doesn't know what you already have or what came out while you were away.",
         },
         {
           type: 'paragraph',
-          text: "Onkko's Archive reads a player's public profile and answers two questions. Catch up lists what came out since you last played and marks what you're missing. Plan gives the exact steps to get one thing you want. Every screen follows one principle: show what the player can reach now, and only count what lies beyond, instead of handing over the whole game at once.",
+          text: "My own first version tried to cover too much as well. Twelve days after the first brief, I cut every screen that another tool already did well: the wiki, the studio's companion app and the progress trackers. Six sections became three. What stayed was the part none of them combined, a player's own profile with time and order.",
+        },
+        {
+          type: 'paragraph',
+          text: 'The app reads that public profile and answers two questions: what came out since you last played, and what are the exact steps to get the one thing you want. It shows what you can reach now and only counts the rest.',
         },
         {
           type: 'figure',
@@ -85,24 +96,28 @@ export const onkkosArchive: CaseStudy = {
         },
         {
           type: 'paragraph',
-          text: "Twelve days after the first brief, I cut every screen that another tool already did well: the community wiki, the studio's own companion app and progress trackers. None of them combined the player's profile with time or order, so that became the whole app, and six sections became three.",
+          text: 'I knew what the app had to do. Claude was writing the code, so I needed a way to make sure it built that and nothing else.',
         },
       ],
     },
     {
-      id: 'rules',
-      label: 'Rules',
-      title: 'Every rule started as a design decision',
+      id: 'directing-the-ai',
+      label: 'Directing the AI',
+      title: 'I stopped building fast and started deciding first',
       blocks: [
         {
           type: 'paragraph',
-          text: 'Each rule says what the product needs, where it shows and why, and often the date, who decided and the cost accepted. Specs cite rules by id. When a rule changes, it changes in place, with the date and the reason, so the record shows what I decided and when. The first rules to govern the others set authority: BR-33 says the build looks exactly like the frames, and BR-34 makes Figma the only source of truth. When the code and the design disagree, the code changes.',
+          text: 'The first weeks were fast and messy. Claude and I added whole sections and deleted them days later. One of my commit messages was "More progress, send help". On October 4 I decided to release the app, and I changed the order: the design in Figma first, then the written rules and a spec for each screen, and only then the code. Many of those rules began as comments I had pinned on my own wireframes. When the code and the design disagreed, the code changed.',
+        },
+        {
+          type: 'paragraph',
+          text: "One of the first rules I settled came from a disagreement with Claude. The app has to ask the game's servers for each profile, and Claude proposed doing it every hour, so a player who finished something would see it the same day. I said twelve. Another developer had reported being locked out of the game for up to a day after too many requests, and I knew how Warframe is played. You work toward two or three things a day, then wait for them to be built. The game's data agreed: most weapons take twelve hours, and most playable characters take three days.",
         },
         {
           type: 'figure',
           figure: {
             number: 2,
-            title: 'Figma comment and business rule · BR-07',
+            title: 'Figma comment and the rule it became',
             caption:
               'A comment I left on my wireframes on September 20, 2026, and the rule it became. Rebuilt here with the Spanish original and an English translation.',
             content: {
@@ -119,9 +134,11 @@ export const onkkosArchive: CaseStudy = {
                   ],
                 },
                 {
-                  heading: 'Business rule · BR-07',
+                  heading: 'Business rule',
                   lines: [
-                    { text: 'One profile read per twelve hours' },
+                    {
+                      text: 'One profile read per twelve hours',
+                    },
                     {
                       text: 'Rule: one profile read every twelve hours. Settled on twelve on 2026-10-04.',
                     },
@@ -134,41 +151,22 @@ export const onkkosArchive: CaseStudy = {
         },
         {
           type: 'paragraph',
-          text: "The design system was the AI's context too: the code mirrors my Figma variables and components as tokens, and lint rules reject hard-coded colors and any user-facing string outside the content folder, so the AI has nothing to improvise with.",
-        },
-        {
-          type: 'paragraph',
-          text: '33 of the 92 rules are about content, so even the greeting was decided: the app says "Welcome, {name}", never "Welcome back", because it had nothing of the player\'s before.',
+          text: 'That choice has a cost. New players move fast in their first hours, and they can see progress that is up to twelve hours old. I accepted it, and on October 21 the app went live on the web.',
         },
       ],
     },
     {
-      id: 'judgment',
-      label: 'Judgment',
-      title: 'Twelve hours, argued from how the game is played',
+      id: 'refused-by-the-servers',
+      label: 'Refused by the servers',
+      title: 'The first real profile never loaded',
       blocks: [
         {
           type: 'paragraph',
-          text: "That first comment asked for eight to twelve hours between profile reads. Later a one-hour window was on the table, so a player who finishes a step would see it the same day. I kept twelve, because of how the game works: almost every item takes more than eight hours to craft, and a player works toward two or three things a day. The game's own item data confirmed it: twelve hours is the shortest usual crafting wait.",
+          text: "The first profile it asked for was mine, and the game studio's network refused it. I tried from three places. The web server was blocked, my browser wasn't allowed to read the answer, and my own computer got the profile. Only the player's machine could read it, the same way the game does.",
         },
         {
           type: 'paragraph',
-          text: "The app only sees an item once it's finished, so nothing it reads changes faster than an item takes to craft. I accepted the cost on purpose: a new player who progresses quickly in the first hours can see slightly old progress for up to twelve hours, and the next read catches up.",
-        },
-      ],
-    },
-    {
-      id: 'the-pivot',
-      label: 'The pivot',
-      title: "The game's servers refused the first real read",
-      blocks: [
-        {
-          type: 'paragraph',
-          text: "On October 21 the web version went live. Its first request for a real profile, my own, was refused. I checked from three places with my own account. From the hosting service, the game studio's network blocked the request. From my browser, the answer came back in a form a web page isn't allowed to read. From my own computer, it worked. Only the player's own machine can read the profile, the same way the game does.",
-        },
-        {
-          type: 'paragraph',
-          text: "Since only the player's computer could read the profile, I decided the app had to become a desktop app. I asked Claude to research what it could run on, with what each option would cost, and I chose.",
+          text: "I didn't look for a way to disguise the server. Refusing it was the studio's choice. But without real profiles there was no product, so I decided to turn it into a desktop app that runs on the player's own computer. That reversed my first brief, which said it would live on the web. Once I had decided, I asked Claude to research the ways to build it and what each would cost, and I chose the one that kept every screen as it was.",
         },
         {
           type: 'figure',
@@ -176,7 +174,7 @@ export const onkkosArchive: CaseStudy = {
             number: 3,
             title: 'Pivot · Desktop options, October 22, 2026',
             caption:
-              "The desktop options from Claude's research, October 22, 2026. Electron was the only one that kept every screen as it was.",
+              'The options Claude researched after I decided on a desktop app, October 22, 2026. Electron was the only one that kept every screen as it was.',
             content: {
               kind: 'table',
               columns: ['Option', 'For', 'Against'],
@@ -203,18 +201,26 @@ export const onkkosArchive: CaseStudy = {
         },
         {
           type: 'paragraph',
-          text: 'Electron was the one option that kept every screen and every safeguard as they were. The first desktop release shipped about 48 hours later, and the website stayed as a demo with sample players that needs nothing installed. Too many requests from one computer could now lock that player out of the game itself for up to a day, so the limits live in code, with no setting to turn them off and no refresh button.',
+          text: 'The first desktop version shipped about two days later, and the website stayed as a demo with sample players. The app worked. Now I had to ask strangers to install it, give it their account ID and accept that an AI had written its code.',
         },
       ],
     },
     {
-      id: 'launch',
-      label: 'Launch',
-      title: 'An AI-built app, launched to players who distrust AI',
+      id: 'facing-the-players',
+      label: 'Facing the players',
+      title: 'I told them about the AI before they asked',
       blocks: [
         {
           type: 'paragraph',
-          text: 'I posted it on Warframe\'s Steam forum on October 30, the day version 1.0 went live on the Microsoft Store. The post said from the start that I built it with help from Claude Code. "Ew, AI. Not letting it anywhere near my account," wrote one player. No AI runs inside the app: it filters the studio\'s own update notes and item data, so the same profile always gives the same answer. I answered each objection by pointing at the public code, and on November 1 I edited the post to say so up front.',
+          text: 'On October 30, the day it reached the Microsoft Store, I posted it on Warframe\'s Steam forum. The post said from the start that I had built it with Claude Code. "Ew, AI. Not letting it anywhere near my account," one player wrote. Another warned that it was phishing.',
+        },
+        {
+          type: 'paragraph',
+          text: 'I answered with what they could check. The code is public and the app asks for no password. No AI runs inside it. When a player asked if I had written the code myself, I said no.',
+        },
+        {
+          type: 'quote',
+          text: '"I designed every screen, wrote a spec for each one and reviewed every change before committing it, but Claude wrote most of the code. I\'d rather say that than claim a skill I don\'t have."',
         },
         {
           type: 'figure',
@@ -237,7 +243,18 @@ export const onkkosArchive: CaseStudy = {
         },
         {
           type: 'paragraph',
-          text: 'Other players tried it. One called the first-run walkthrough "Outstanding UX" and reported that the steps for an item listed missions but left out enemies that drop it. I found the cause, wrote rule BR-83 with its own frame the next day, and version 1.3 shipped the fix on November 5, about two days after the report.',
+          text: 'One player told me it wasn\'t cool that I had used Claude, and then added: "But I do appreciate that you clearly aren\'t a vibe-coding doofus about it." Three days later they had tried the web demo. They called the first-run walkthrough "Outstanding UX" and reported a bug: the steps for an item left out the enemies that drop it.',
+        },
+      ],
+    },
+    {
+      id: 'keeping-it-alive',
+      label: 'Keeping it alive',
+      title: 'The game keeps changing, and so does the app',
+      blocks: [
+        {
+          type: 'paragraph',
+          text: 'I found the cause, drew the fix, and version 1.3 shipped it about two days after the report.',
         },
         {
           type: 'figure',
@@ -256,7 +273,7 @@ export const onkkosArchive: CaseStudy = {
                   height: 844,
                 },
                 {
-                  label: 'The fix, rule BR-83',
+                  label: 'The fix, November 2026',
                   src: '/images/projects/onkkos-archive/enemy-drop-crop.png',
                   width: 390,
                   height: 442,
@@ -265,24 +282,29 @@ export const onkkosArchive: CaseStudy = {
             },
           },
         },
-      ],
-    },
-    {
-      id: 'reception',
-      label: 'Reception',
-      title: 'One forum post, visitors from at least 30 countries',
-      blocks: [
         {
           type: 'paragraph',
-          text: 'The web demo is the only place I measure, with cookie-free analytics. In launch week it had 106 visitors and 800 page views. Only 12% left after the first page, 94 of the 103 who reached the home page went on to connect a profile, and each visitor saw about seven and a half pages. Steam sent about 70% of them, mostly from the United States and Europe.',
+          text: "In launch week the web demo had 106 visitors, about 70% of them from Steam. That is a small number, and it fell to 20 a week once the post faded. The people who came explored it: only 12% left after the first page. The desktop app sends no analytics, so I can't see what happens after someone installs it. I was asking players to trust it with their account ID, and I chose that trust over measuring them.",
         },
         {
           type: 'metrics',
           metrics: [
-            { value: '106', label: 'Visitors in launch week' },
-            { value: '12%', label: 'Bounce rate' },
-            { value: '91%', label: 'Went on to connect' },
-            { value: '30+', label: 'Countries' },
+            {
+              value: '106',
+              label: 'Visitors in launch week',
+            },
+            {
+              value: '12%',
+              label: 'Bounce rate',
+            },
+            {
+              value: '7.5',
+              label: 'Pages per visitor',
+            },
+            {
+              value: '30+',
+              label: 'Countries by November 13',
+            },
           ],
         },
         {
@@ -294,37 +316,41 @@ export const onkkosArchive: CaseStudy = {
             content: {
               kind: 'bars',
               bars: [
-                { label: 'Home', value: 103 },
-                { label: 'Connect a profile', value: 94 },
-                { label: 'Features', value: 78 },
-                { label: 'Catch up', value: 43 },
-                { label: 'Plan', value: 32 },
+                {
+                  label: 'Home',
+                  value: 103,
+                },
+                {
+                  label: 'Connect a profile',
+                  value: 94,
+                },
+                {
+                  label: 'Features',
+                  value: 78,
+                },
+                {
+                  label: 'Catch up',
+                  value: 43,
+                },
+                {
+                  label: 'Plan',
+                  value: 32,
+                },
               ],
             },
           },
         },
         {
           type: 'paragraph',
-          text: "The numbers are small and came from one channel. Visits peaked at about 32 a day after the post and faded within a week, and a post in a community for AI tools got no replies. As of November 13 there were 52 installer downloads, counting updates and my own installs, 7 installs from the Store, all from outside Mexico, and no stars on the repository. The desktop app sends no analytics, by design, so I can't see what installed players do. For a fan app that asks players to paste an account id, I chose trust over measurement.",
+          text: 'On December 9 Warframe released Tau, its first major update since my launch. I had prepared for that. One command collects the new game data, places what it can and reports what still needs a source. This time it found 427 new things, including some from earlier updates, and placed 147 on its own. Tau was in the app eight days after it came out.',
         },
-      ],
-    },
-    {
-      id: 'takeaway',
-      label: 'Takeaway',
-      title: 'Keeping the roles apart on paper',
-      blocks: [
         {
           type: 'paragraph',
-          text: 'I wrote the requirements as the stakeholder, drew them as the designer and accepted them as the product owner. Writing each role down means any line of code traces back through its spec to a rule and a frame, with the date and the reason. Next I want to measure without breaking the promise, with opt-in anonymous counts and tagged links for each community post.',
-        },
-        {
-          type: 'quote',
-          text: "“I designed every screen, wrote a spec for each one and reviewed every change before committing it, but Claude wrote most of the code. I'd rather say that than claim a skill I don't have.”",
+          text: 'I keep those scripts and a maintenance guide because I want to be able to run this app without an AI. I enjoy updating it, and I plan to keep going.',
         },
       ],
     },
   ],
   footnote:
-    'Demo traffic from Vercel Web Analytics, rolling 7-day windows between Oct 28 and Nov 13, 2026, never added together; most visits from Mexico were probably mine. Downloads from GitHub releases and installs from Microsoft Partner Center, as of Nov 13, 2026. Rule count from the repository, Nov 19, 2026. Crafting times from the community-maintained @wfcd/items catalog. Player quotes are verbatim from the Steam launch thread, anonymized. Screens from the Figma file the app is built from.',
+    'Source code and releases: github.com/a32-0/onkkos-archive. Launch thread on Steam: "I made a free Warframe companion". Demo traffic from Vercel Web Analytics: launch week is Oct 28 to Nov 4, 2026, and the later week is Nov 6 to 13. Crafting times from the community-maintained @wfcd/items catalog. Player quotes are verbatim from the Steam thread. Tau figures from the app\'s content review of Dec 16, 2026.',
 }

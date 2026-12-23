@@ -1,7 +1,7 @@
 'use client'
 
 import type { MouseEvent } from 'react'
-import { useCallback, useEffect, useMemo, useState } from 'react'
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 import { navLinks } from '@/data/navigation'
@@ -14,7 +14,6 @@ import Container from '@/components/Container'
 import ChatDrawer from '@/components/Chat/ChatDrawer'
 import { useChatStream } from '@/components/Chat/useChatStream'
 import type { ChatSource } from '@/lib/chatbot/site-content'
-import { useSiteNav } from '@/components/SiteNavProvider'
 import { ANALYTICS_EVENTS } from '@/data/analytics'
 import { trackEvent } from '@/lib/analytics'
 import { useNavScroll } from './useNavScroll'
@@ -22,8 +21,6 @@ import { useEscapeKey } from './useEscapeKey'
 import { getNavAppearance } from './appearance'
 import NavLinks from './NavLinks'
 import MobileMenu from './MobileMenu'
-
-const WORK_HREF = '/#work'
 
 type Props = {
   chatSources: ChatSource[]
@@ -39,10 +36,9 @@ export default function Navigation({ chatSources }: Props) {
     [chatSources]
   )
   const chat = useChatStream(allowedSources)
-  const { isWorkDark, setActiveWorkView } = useSiteNav()
 
   const isOverlayOpen = isMenuOpen || isChatOpen
-  const { isScrolled, isFooterVisible, release } = useNavScroll(isOverlayOpen)
+  const { isScrolled, isOverFooter, release } = useNavScroll(isOverlayOpen)
 
   const [menuPathname, setMenuPathname] = useState(pathname)
   if (menuPathname !== pathname) {
@@ -50,10 +46,19 @@ export default function Navigation({ chatSources }: Props) {
     setIsMenuOpen(false)
   }
 
+  const barRef = useRef<HTMLDivElement>(null)
+  const restoreFocusTo = useRef<'chat' | 'menu' | null>(null)
+
   const closeOverlays = useCallback(() => {
+    restoreFocusTo.current = isMenuOpen ? 'menu' : 'chat'
     setIsMenuOpen(false)
     setIsChatOpen(false)
-  }, [])
+  }, [isMenuOpen])
+
+  const closeChat = (event?: MouseEvent) => {
+    restoreFocusTo.current = event?.detail === 0 ? 'chat' : null
+    setIsChatOpen(false)
+  }
   useEscapeKey(isOverlayOpen, closeOverlays)
 
   useEffect(() => {
@@ -62,6 +67,22 @@ export default function Navigation({ chatSources }: Props) {
     return () => document.documentElement.classList.remove('chat-open')
   }, [isChatOpen])
 
+  useEffect(() => {
+    if (!isOverlayOpen) return
+    const bar = barRef.current
+    const background = document.querySelectorAll<HTMLElement>('main, #footer')
+    background.forEach((element) => (element.inert = true))
+    return () => {
+      background.forEach((element) => (element.inert = false))
+      const target = restoreFocusTo.current
+      restoreFocusTo.current = null
+      if (!target) return
+      bar
+        ?.querySelector<HTMLElement>(`[data-trigger="${target}"] button`)
+        ?.focus({ preventScroll: true })
+    }
+  }, [isOverlayOpen])
+
   const handleLogoClick = (event: MouseEvent<HTMLAnchorElement>) => {
     const isHome = pathname === '/'
     release(isHome)
@@ -69,97 +90,68 @@ export default function Navigation({ chatSources }: Props) {
     setIsChatOpen(false)
     if (isHome) {
       event.preventDefault()
-      window.scrollTo({ top: 0, behavior: 'smooth' })
+      window.scrollTo({ top: 0, behavior: 'instant' })
     }
   }
 
-  const { bgClass, textClass, isLight } = getNavAppearance({
-    pathname,
-    isScrolled,
-    isMenuOpen,
-    isFooterVisible,
-    isWorkDark,
-  })
-
-  const regularLinks = navLinks.filter((link) => !link.external)
-  const contactLink = navLinks.find((link) => link.external)
-
-  const handleNavigate = (href: string) => {
-    release(false)
+  const openChat = () => {
+    if (!isChatOpen) trackEvent(ANALYTICS_EVENTS.chatOpen)
     setIsMenuOpen(false)
-    setIsChatOpen(false)
-    if (href !== WORK_HREF) return
-    setActiveWorkView('product')
-    if (pathname === '/') document.getElementById('work')?.scrollIntoView()
+    setIsChatOpen((open) => !open)
   }
 
   return (
-    <nav
-      className={`w-full rounded-b-xl font-sans text-base font-normal transition-[background-color,color] duration-300 ease-out motion-reduce:transition-none ${bgClass} ${textClass}`}
-    >
-      <Container className="flex items-center justify-between py-4">
-        <Link
-          href="/"
-          aria-label="Back to home"
-          className="transition hover:opacity-90"
-          onClick={handleLogoClick}
-          onPointerEnter={(event) => setIsLogoHovered(event.pointerType === 'mouse')}
-          onPointerLeave={() => setIsLogoHovered(false)}
-        >
-          <Logo size={40} animation={isLogoHovered ? 'default' : 'rest'} />
-        </Link>
+    <nav className="w-full font-sans text-base font-normal">
+      <div
+        ref={barRef}
+        inert={isChatOpen}
+        className={`border-b transition-colors duration-200 motion-reduce:transition-none ${getNavAppearance({ pathname, isScrolled, isOverFooter, isMenuOpen })}`}
+      >
+        <Container className="flex h-18 items-center justify-between">
+          <Link
+            href="/"
+            aria-label="Back to home"
+            className="transition hover:opacity-90"
+            onClick={handleLogoClick}
+            onPointerEnter={(event) => setIsLogoHovered(event.pointerType === 'mouse')}
+            onPointerLeave={() => setIsLogoHovered(false)}
+          >
+            <Logo size={40} animation={isLogoHovered ? 'default' : 'rest'} />
+          </Link>
 
-        <div className="flex items-center gap-4 md:gap-8">
-          <NavLinks links={regularLinks} variant="desktop" onNavigate={handleNavigate} />
-          {contactLink && (
-            <div className="hidden md:block">
+          <div className="flex items-center md:gap-4">
+            <NavLinks links={navLinks} variant="desktop" />
+            <div data-trigger="chat">
               <Button
-                href={contactLink.href}
-                outlineColor={isLight ? 'black' : 'white'}
-                target="_blank"
-                rel="noreferrer"
+                variant="solid"
+                tone={isOverFooter && !isMenuOpen ? 'white' : 'primary'}
+                onClick={openChat}
+                aria-expanded={isChatOpen}
               >
-                {contactLink.label} ↗
+                {CHAT_CTA}
               </Button>
             </div>
-          )}
-
-          <Button
-            variant="gradient"
-            onClick={() => {
-              if (!isChatOpen) trackEvent(ANALYTICS_EVENTS.chatOpen)
-              setIsChatOpen((open) => !open)
-            }}
-            aria-expanded={isChatOpen}
-          >
-            {CHAT_CTA}
-          </Button>
-
-          <div className="md:hidden">
-            <IconButton
-              onClick={() => setIsMenuOpen((open) => !open)}
-              aria-expanded={isMenuOpen}
-              label={isMenuOpen ? 'Close menu' : 'Open menu'}
-            >
-              {isMenuOpen ? <CloseIcon /> : <MenuIcon />}
-            </IconButton>
+            <div data-trigger="menu" className="-mr-3 md:hidden">
+              <IconButton
+                variant="plain"
+                onClick={() => setIsMenuOpen((open) => !open)}
+                aria-expanded={isMenuOpen}
+                label={isMenuOpen ? 'Close menu' : 'Open menu'}
+              >
+                {isMenuOpen ? <CloseIcon /> : <MenuIcon />}
+              </IconButton>
+            </div>
           </div>
-        </div>
-      </Container>
+        </Container>
+      </div>
 
-      <MobileMenu
-        isOpen={isMenuOpen}
-        bgClass={bgClass}
-        links={regularLinks}
-        contactLink={contactLink}
-        onNavigate={handleNavigate}
-        onClose={() => setIsMenuOpen(false)}
-      />
+      <MobileMenu isOpen={isMenuOpen} links={navLinks} onClose={() => setIsMenuOpen(false)} />
 
       <ChatDrawer
         isOpen={isChatOpen}
-        onClose={() => setIsChatOpen(false)}
+        onClose={closeChat}
         chat={chat}
+        pathname={pathname}
         sources={chatSources}
       />
     </nav>

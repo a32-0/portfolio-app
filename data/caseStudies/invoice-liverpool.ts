@@ -2,7 +2,6 @@ import type { CaseStudy } from './types'
 
 export const invoiceLiverpool: CaseStudy = {
   slug: 'invoice-liverpool',
-  number: '01',
   product: 'Invoicing Platform',
   client: 'El Puerto de Liverpool',
   dateline: '2025',
@@ -33,71 +32,42 @@ export const invoiceLiverpool: CaseStudy = {
     },
   ],
   metrics: [
-    { value: '10.63 → 2.93', label: 'Pages per visit, January 2025 and March 2026' },
-    { value: '35:10 → 2:56', label: 'Average visit, same months' },
-    { value: '2 → 1', label: 'Invoicing portals' },
+    {
+      value: '10.63 → 2.93',
+      label: 'Pages per visit, January 2025 and March 2026',
+    },
+    {
+      value: '35:10 → 2:56',
+      label: 'Average visit, same months',
+    },
+    {
+      value: '2 → 1',
+      label: 'Invoicing portals',
+    },
   ],
   sections: [
     {
-      id: 'the-portal',
-      label: 'The portal',
-      title: 'Invoicing is a legal step, and its fields stay',
-      blocks: [
-        {
-          type: 'paragraph',
-          text: 'In Mexico, an invoice (CFDI) needs your tax ID, tax regime and the purpose of the expense. None of those fields could go. The job was to make the required work easier to get through.',
-        },
-      ],
-    },
-    {
-      id: 'research',
-      label: 'Research',
+      id: 'why-it-took-ten-pages',
+      label: 'Why it took ten pages',
       title: 'Ten pages for one form',
       blocks: [
         {
-          type: 'items',
-          items: [
-            {
-              label: 'Pages per visit',
-              text: 'The audit explains the 10.63. When you entered an RFC, or one with no purchases on file, the portal sent you back to its main page with no message. People started over, and each attempt added pages.',
-            },
-            {
-              label: 'No confirmation',
-              text: 'It never said the invoice had been created, and it never emailed it.',
-            },
-            {
-              label: 'What contact center agents saw',
-              text: 'Customers who did not understand the difference between an individual and a company taxpayer, customers who sent wrong data and could not correct it, and customers who never got the email and assumed it had failed.',
-            },
-            {
-              label: 'Maze test',
-              text: '14 participants tried my two proposals. Most misclicks in the faster one landed on an RFC search that was only a magnifying glass, so it became a labeled button. What shipped took parts of both.',
-            },
-          ],
+          type: 'paragraph',
+          text: 'My UX coordinator and I started with the traffic. In January 2025 the portal had 184,212 visits, and each one averaged 10.63 pages and 35 minutes for a single form. The main store site averages 5.',
         },
         {
-          type: 'figure',
-          figure: {
-            number: 1,
-            title: 'Maze test · Two proposals, February 2025, 14 participants',
-            caption:
-              'My two proposals in a Maze test with 14 participants, February 2025. The first was faster but drew more misclicks. What shipped took parts of both.',
-            content: {
-              kind: 'table',
-              columns: ['Measure', 'Proposal 1', 'Proposal 2'],
-              rows: [
-                ['Average time to finish', '67.9 s', '86.2 s'],
-                ['Misclicks', '58.6%', '28.2%'],
-                ['Rating', '4.8 / 5', '4.5 / 5'],
-              ],
-            },
-          },
+          type: 'paragraph',
+          text: 'A heuristic review showed where the pages came from. The merchandise portal had no error messages. When something went wrong with your RFC or any other field, it sent you back to its main page, and that was the only sign that something had failed. People started over without knowing what to fix, and every attempt added pages. When it did work, it never said the invoice had been created, and it never emailed it.',
+        },
+        {
+          type: 'paragraph',
+          text: 'Contact center agents filled in the rest. They took calls from customers who did not know whether they were an individual or a company taxpayer, from customers who had sent wrong data and could not correct it, and from customers who never got the email and assumed the invoice had failed. The brief was to fix that form, but part of the problem started before it: customers had to pick the right portal first.',
         },
       ],
     },
     {
-      id: 'decision',
-      label: 'Decision',
+      id: 'merging-the-portals',
+      label: 'Merging the portals',
       title: 'Two portals, one code field',
       blocks: [
         {
@@ -111,7 +81,7 @@ export const invoiceLiverpool: CaseStudy = {
         {
           type: 'figure',
           figure: {
-            number: 2,
+            number: 1,
             title: 'Before  ·  Two invoicing portals',
             caption:
               'The two portals before the redesign. Top, the merchandise portal, which asks for a "Código de facturación" (billing code). Bottom, the marketplace portal, with a form of its own.',
@@ -131,35 +101,22 @@ export const invoiceLiverpool: CaseStudy = {
       ],
     },
     {
-      id: 'form',
-      label: 'Form',
+      id: 'the-new-form',
+      label: 'The new form',
       title: 'The same fields, in an order you can follow',
       blocks: [
         {
-          type: 'items',
-          items: [
-            {
-              label: 'One field, either code',
-              text: 'Enter a marketplace code and the fields after it change to match.',
-            },
-            {
-              label: 'Three numbered blocks',
-              text: 'Ticket, tax data, personal data.',
-            },
-            {
-              label: 'RFC reuse',
-              text: 'Returning individual taxpayers type their RFC and the form fills in from their saved data.',
-            },
-            {
-              label: 'Before you send',
-              text: 'A "Review your data" screen with "Correct data". I added a screen to a flow I was trying to shorten. An invoice is a legal document, and one issued with wrong data costs more to fix than an extra step costs to click.',
-            },
-          ],
+          type: 'paragraph',
+          text: 'In Mexico, an invoice (CFDI) needs your tax ID, tax regime and the purpose of the expense, so no field could go. What I could change was the order, and what the form did with what you typed.',
+        },
+        {
+          type: 'paragraph',
+          text: 'It now opens with one "Código de facturación" field that reads either kind of ticket. Enter a marketplace code and the fields after it change to match. Then come three numbered blocks: ticket, tax data, personal data. Returning individual taxpayers type their RFC and the form fills in from their saved data.',
         },
         {
           type: 'figure',
           figure: {
-            number: 3,
+            number: 2,
             title: 'Liverpool invoicing  ·  Generar factura (generate invoice)',
             caption:
               'The portal in production. One "Código de facturación" (billing code) field reads both kinds of ticket, followed by the three numbered blocks.',
@@ -175,6 +132,32 @@ export const invoiceLiverpool: CaseStudy = {
               ],
             },
           },
+        },
+        {
+          type: 'paragraph',
+          text: 'I tested two versions in Maze with 14 participants. The faster one drew more misclicks, most of them on an RFC search that was only a magnifying glass, so it became a labeled button. What shipped took parts of both.',
+        },
+        {
+          type: 'figure',
+          figure: {
+            number: 3,
+            title: 'Maze test · Two proposals, February 2025, 14 participants',
+            caption:
+              'My two proposals in a Maze test with 14 participants, February 2025. The first was faster but drew more misclicks. What shipped took parts of both.',
+            content: {
+              kind: 'table',
+              columns: ['Measure', 'Proposal 1', 'Proposal 2'],
+              rows: [
+                ['Average time to finish', '67.9 s', '86.2 s'],
+                ['Misclicks', '58.6%', '28.2%'],
+                ['Rating', '4.8 / 5', '4.5 / 5'],
+              ],
+            },
+          },
+        },
+        {
+          type: 'paragraph',
+          text: 'Then I added a step to a flow I was trying to shorten: a "Review your data" screen with "Correct data" before the invoice is issued. An invoice is a legal document, and one issued with wrong data costs more to fix than an extra click.',
         },
         {
           type: 'figure',
@@ -199,8 +182,8 @@ export const invoiceLiverpool: CaseStudy = {
       ],
     },
     {
-      id: 'result',
-      label: 'Result',
+      id: 'what-changed',
+      label: 'What changed',
       title: 'What the numbers can and cannot say',
       blocks: [
         {
@@ -217,9 +200,18 @@ export const invoiceLiverpool: CaseStudy = {
             content: {
               kind: 'bars',
               bars: [
-                { label: 'Portal, Jan 2025', value: 10.63 },
-                { label: 'Main store site', value: 5 },
-                { label: 'Portal, Mar 2026', value: 2.93 },
+                {
+                  label: 'Portal, Jan 2025',
+                  value: 10.63,
+                },
+                {
+                  label: 'Main store site',
+                  value: 5,
+                },
+                {
+                  label: 'Portal, Mar 2026',
+                  value: 2.93,
+                },
               ],
             },
           },
@@ -227,8 +219,8 @@ export const invoiceLiverpool: CaseStudy = {
       ],
     },
     {
-      id: 'retrospective',
-      label: 'Retrospective',
+      id: 'what-id-do-differently',
+      label: "What I'd do differently",
       title: 'We defined the right KPIs and measured two',
       blocks: [
         {

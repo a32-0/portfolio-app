@@ -1,38 +1,24 @@
+import { getStoryThemeClass } from '@/data/storyThemes'
+
 type NavAppearanceInput = {
   pathname: string
   isScrolled: boolean
+  isOverFooter: boolean
   isMenuOpen: boolean
-  isFooterVisible: boolean
-  isWorkDark: boolean
-}
-
-type NavAppearance = {
-  bgClass: string
-  textClass: string
-  isLight: boolean
 }
 
 export function getNavAppearance({
   pathname,
   isScrolled,
+  isOverFooter,
   isMenuOpen,
-  isFooterVisible,
-  isWorkDark,
-}: NavAppearanceInput): NavAppearance {
-  const isLightPage = pathname.startsWith('/work/') || pathname === '/about'
-  const onDarkWork = isWorkDark && pathname === '/'
-  const solid = isScrolled || isMenuOpen
-
-  const bgClass = isFooterVisible
-    ? 'bg-primary'
-    : isLightPage || solid
-      ? onDarkWork
-        ? 'bg-black'
-        : 'bg-white'
-      : 'bg-transparent'
-
-  const isLight = (isLightPage || solid) && !isFooterVisible && !onDarkWork
-  const textClass = isLight ? 'text-black' : 'text-white'
-
-  return { bgClass, textClass, isLight }
+}: NavAppearanceInput): string {
+  if (isOverFooter && !isMenuOpen) {
+    return 'bg-primary text-white border-primary [--focus-ring:var(--color-highlight-main)]'
+  }
+  const themeClass = getStoryThemeClass(pathname)
+  if (themeClass && !isScrolled && !isMenuOpen) {
+    return `${themeClass} bg-(--story) text-white border-white [--focus-ring:var(--color-highlight-main)]`
+  }
+  return 'bg-white text-black border-black'
 }

@@ -1,7 +1,13 @@
 'use client'
 
-import { Fragment, useEffect, useMemo, useRef, useState } from 'react'
-import { CHAT_NAME, CHAT_WELCOME_MESSAGE, INITIAL_SUGGESTIONS, LOADING_PHRASES } from '@/data/chatbot/ui'
+import { Fragment, useEffect, useMemo, useRef, useState, type MouseEvent } from 'react'
+import {
+  CHAT_NAME,
+  CHAT_WELCOME_MESSAGE,
+  INITIAL_SUGGESTIONS,
+  LOADING_PHRASES,
+  STORY_SUGGESTIONS,
+} from '@/data/chatbot/ui'
 import type { ChatStream } from './useChatStream'
 import { useKeyboardInset } from './useKeyboardInset'
 import ChatHeader from './ChatHeader'
@@ -15,16 +21,17 @@ import type { ChatSource } from '@/lib/chatbot/site-content'
 
 type Props = {
   isOpen: boolean
-  onClose: () => void
+  onClose: (event?: MouseEvent) => void
   chat: ChatStream
+  pathname: string
   sources: ChatSource[]
 }
 
-export default function ChatDrawer({ isOpen, onClose, chat, sources }: Props) {
+export default function ChatDrawer({ isOpen, onClose, chat, pathname, sources }: Props) {
   const { messages, suggestions, sendMessage, isLoading, error } = chat
   const sourceLabels = useMemo(
     () => new Map(sources.map((source) => [source.path, source.label])),
-    [sources],
+    [sources]
   )
   const panelRef = useRef<HTMLDivElement>(null)
   const keyboardInset = useKeyboardInset(panelRef, isOpen)
@@ -41,17 +48,25 @@ export default function ChatDrawer({ isOpen, onClose, chat, sources }: Props) {
   }, [isLoading])
 
   const hasStarted = messages.length > 0
-  const activeSuggestions = hasStarted ? suggestions : INITIAL_SUGGESTIONS
+  const [askedPathname, setAskedPathname] = useState<string | null>(null)
+  const storySuggestions =
+    askedPathname === pathname ? undefined : STORY_SUGGESTIONS[pathname.replace('/work/', '')]
+  const activeSuggestions = storySuggestions ?? (hasStarted ? suggestions : INITIAL_SUGGESTIONS)
   const lastMessage = messages[messages.length - 1]
   const isAwaitingFirstToken = isLoading && !lastMessage?.content
 
   useEffect(() => {
-    scrollRef.current?.scrollTo({ top: scrollRef.current.scrollHeight, behavior: 'smooth' })
+    scrollRef.current?.scrollTo({ top: scrollRef.current.scrollHeight })
   }, [messages, isLoading])
+
+  const ask = (prompt: string) => {
+    setAskedPathname(pathname)
+    sendMessage(prompt)
+  }
 
   const submit = () => {
     if (!input.trim() || isLoading) return
-    sendMessage(input)
+    ask(input)
     setInput('')
   }
 
@@ -72,15 +87,20 @@ export default function ChatDrawer({ isOpen, onClose, chat, sources }: Props) {
         aria-label={`Chat with ${CHAT_NAME}`}
         inert={!isOpen}
         style={keyboardInset ? { paddingBottom: keyboardInset + 16 } : undefined}
-        className={`bg-chat-bg fixed inset-y-0 right-0 z-50 flex w-full flex-col gap-4 px-4 pt-4 pb-[calc(1rem+env(safe-area-inset-bottom))] transition-[translate,opacity,visibility] duration-300 ease-out motion-reduce:transition-none sm:w-120 ${
-          isOpen ? 'visible translate-x-0 opacity-100' : 'invisible translate-x-full opacity-0'
+        className={`bg-chat-bg fixed inset-y-0 right-0 z-50 flex w-full flex-col px-4 pb-[calc(1rem+env(safe-area-inset-bottom))] motion-reduce:transition-none! sm:w-120 sm:px-6 ${
+          isOpen
+            ? 'visible translate-x-0 opacity-100 [transition:translate_300ms,opacity_300ms]'
+            : 'invisible translate-x-full opacity-0 [transition:translate_300ms,opacity_300ms,visibility_0s_300ms]'
         }`}
       >
         <ChatHeader onClose={onClose} />
 
         <div
           ref={scrollRef}
-          className="chat-scroll flex min-h-0 flex-1 flex-col gap-2 overflow-y-auto pr-2"
+          role="log"
+          aria-label={CHAT_NAME}
+          aria-busy={isLoading}
+          className="chat-scroll motion-safe:scroll-smooth -mx-4 px-4 sm:-mx-6 sm:px-6 flex min-h-0 flex-1 flex-col gap-6 overflow-y-auto py-6"
         >
           {!hasStarted && <WelcomeMessage isLive={isOpen}>{CHAT_WELCOME_MESSAGE}</WelcomeMessage>}
 
@@ -105,7 +125,7 @@ export default function ChatDrawer({ isOpen, onClose, chat, sources }: Props) {
                   )}
                 </Fragment>
               )
-            ),
+            )
           )}
 
           {isAwaitingFirstToken && (
@@ -120,10 +140,15 @@ export default function ChatDrawer({ isOpen, onClose, chat, sources }: Props) {
           )}
 
           {error && (
-            <p className="rounded-[30px] bg-red-950 px-4 py-3 text-sm text-red-300">{error}</p>
+            <p
+              role="alert"
+              className="bg-onkkos-faded p-4 text-base leading-[1.4] font-medium text-onkkos-main"
+            >
+              {error}
+            </p>
           )}
 
-          {!isLoading && <SuggestionsList suggestions={activeSuggestions} onSelect={sendMessage} />}
+          {!isLoading && <SuggestionsList suggestions={activeSuggestions} onSelect={ask} />}
         </div>
 
         <ChatComposer

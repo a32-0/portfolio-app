@@ -8,7 +8,7 @@ export default function FooterSection() {
   return (
     <footer
       id="footer"
-      className="flex min-h-lvh flex-col bg-primary text-white pb-[env(safe-area-inset-bottom)]"
+      className="flex min-h-lvh flex-col bg-primary text-white [--focus-ring:var(--color-highlight-main)] pb-[env(safe-area-inset-bottom)]"
     >
       <Container className="flex flex-1 flex-col items-start justify-end gap-10 md:gap-20">
         <p className="max-w-200">
@@ -17,7 +17,7 @@ export default function FooterSection() {
           </span>
           <a
             href={`mailto:${footerContent.contactEmail}`}
-            className="text-display-2xl font-medium font-serif leading-tight italic text-white underline decoration-transparent hover:decoration-white transition-colors"
+            className="text-display-2xl font-medium font-sans text-white underline decoration-transparent hover:decoration-white transition-colors"
           >
             {footerContent.cta.serif}
           </a>

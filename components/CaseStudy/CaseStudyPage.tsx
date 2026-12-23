@@ -1,160 +1,128 @@
 import type { CaseStudy, CaseStudyBlock, CaseStudyMetric } from '@/data/caseStudies/types'
 import { CASE_STUDY_LABELS } from '@/data/caseStudies/labels'
-import { caseStudyProjects } from '@/data/caseStudyProjects'
+import { getNextStory, STORY_LABELS, type Story } from '@/data/stories'
+import { STORY_THEME_CLASS } from '@/data/storyThemes'
 import Container from '@/components/Container'
-import Button from '@/components/ui/Button'
+import StoryBlock from '@/components/Story/StoryBlock'
 import CaseStudyFigure from './CaseStudyFigure'
-import NextCaseStudyCard from './NextCaseStudyCard'
+import DropCapParagraph from './DropCapParagraph'
 import SectionNav from './SectionNav'
+import StoryHeader from './StoryHeader'
 
 type Props = {
   caseStudy: CaseStudy
+  story: Story
 }
+
+const SUMMARY_ID = 'tldr'
+const INK = 'text-(--story-ink,var(--color-black))'
+const BODY = 'text-[1.0625rem] leading-[1.4] text-(--story-body,var(--color-neutral-20))'
+const ANCHOR = 'scroll-mt-36 lg:scroll-mt-24'
 
 function Metrics({ metrics }: { metrics: CaseStudyMetric[] }) {
   return (
-    <div className="grid grid-cols-2 gap-8 md:grid-cols-4">
-      {metrics.map((m) => (
-        <div key={m.label}>
-          <p className="mb-1 font-sans text-display-md font-bold text-primary">{m.value}</p>
-          <p className="text-tertiary">{m.label}</p>
+    <dl className="grid gap-x-5 gap-y-3 sm:grid-cols-2">
+      {metrics.map((metric) => (
+        <div key={metric.label} className="flex flex-col-reverse justify-end gap-1.5">
+          <dt className="text-base leading-[1.4] text-(--story-body,var(--color-neutral-20))">
+            {metric.label}
+          </dt>
+          <dd className="bg-highlight-main text-[2rem] leading-[1.1] font-medium text-black">
+            {metric.value}
+          </dd>
         </div>
       ))}
-    </div>
+    </dl>
   )
 }
 
 function Block({ block }: { block: CaseStudyBlock }) {
   switch (block.type) {
     case 'paragraph':
-      return <p className="text-lg text-black">{block.text}</p>
+      return <p className={BODY}>{block.text}</p>
     case 'items':
       return (
-        <dl className="space-y-6">
+        <dl className="flex flex-col gap-4">
           {block.items.map((item) => (
-            <div key={item.label}>
-              <dt className="mb-1 text-lg font-semibold text-black">{item.label}</dt>
-              <dd className="text-lg text-black">{item.text}</dd>
+            <div key={item.label} className={`flex flex-col gap-1.5 ${BODY}`}>
+              <dt className="font-bold text-(--story-accent)">{item.label}</dt>
+              <dd>{item.text}</dd>
             </div>
           ))}
         </dl>
       )
     case 'metrics':
-      return (
-        <div className="py-4">
-          <Metrics metrics={block.metrics} />
-        </div>
-      )
+      return <Metrics metrics={block.metrics} />
     case 'figure':
       return <CaseStudyFigure figure={block.figure} />
     case 'quote':
       return (
-        <blockquote className="my-10 border-l-[3px] border-primary pl-6 font-serif text-display-sm font-medium italic text-black">
+        <blockquote className="bg-highlight-main text-xl leading-[1.4] font-medium text-black">
           {block.text}
         </blockquote>
       )
   }
 }
 
-export default function CaseStudyPage({ caseStudy }: Props) {
-  const {
-    slug,
-    number,
-    product,
-    client,
-    dateline,
-    topics,
-    headline,
-    standfirst,
-    opening,
-    summary,
-    metrics,
-    sections,
-    footnote,
-  } = caseStudy
-
-  const navItems = sections.map((s) => ({ id: s.id, label: s.label }))
-  const currentIndex = caseStudyProjects.findIndex((p) => p.slug === slug)
-  const nextProject = caseStudyProjects[(currentIndex + 1) % caseStudyProjects.length]
+export default function CaseStudyPage({ caseStudy, story }: Props) {
+  const { slug, standfirst, opening, summary, metrics, sections, footnote } = caseStudy
+  const navItems = [
+    { id: SUMMARY_ID, label: CASE_STUDY_LABELS.summary },
+    ...sections.map(({ id, label }) => ({ id, label })),
+  ]
 
   return (
-    <div className="bg-white pb-16 md:pb-32">
-      <Container className="pt-24">
-        <div className="mb-8 md:mb-12">
-          <Button href="/#work">← Back</Button>
-        </div>
+    <main
+      className={`bg-(--story-page,var(--color-white)) ${INK} ${STORY_THEME_CLASS[story.theme]}`}
+    >
+      <article>
+        <StoryHeader story={story} standfirst={standfirst} />
 
-        <div className="mb-10 md:mb-16">
-          <div className="mb-4 text-tertiary">
-            <p>{number}</p>
-            <p className="font-medium text-black">{product}</p>
-            <p>{client}</p>
-            <p>{dateline}</p>
-            <p>{topics}</p>
-          </div>
-          <h1 className="mb-4 font-serif text-display-lg italic text-black">{headline}</h1>
-          <p className="text-xl text-tertiary">{standfirst}</p>
-        </div>
+        <Container className="lg:grid lg:grid-cols-[270fr_910fr] lg:gap-x-5 lg:pt-4">
+          <SectionNav items={navItems} />
 
-        <div className="mb-10 md:mb-16 space-y-5 border-t border-secondary pt-12">
-          {opening.map((p, i) => (
-            <p key={i} className="text-lg tracking-normal text-black">
-              {p}
-            </p>
-          ))}
-        </div>
+          <div className="flex max-w-155 flex-col gap-8 py-10 lg:py-0">
+            {opening.map((text, index) =>
+              index === opening.length - 1 ? (
+                <DropCapParagraph key={text} text={text} />
+              ) : (
+                <p key={text} className="text-xl leading-[1.4]">
+                  {text}
+                </p>
+              )
+            )}
 
-        <div className="mb-12 md:mb-20 border-t border-secondary pt-12">
-          <p className="mb-6 text-xl font-bold text-black">{CASE_STUDY_LABELS.summary}</p>
-          <dl className="grid gap-6 md:grid-cols-2">
-            {summary.map((item) => (
-              <div key={item.label}>
-                <dt className="mb-1 font-semibold text-black">{item.label}</dt>
-                <dd className="text-black">{item.text}</dd>
-              </div>
-            ))}
-          </dl>
-          {metrics.length > 0 && (
-            <div className="mt-12">
-              <Metrics metrics={metrics} />
-            </div>
-          )}
-        </div>
+            <section id={SUMMARY_ID} className={`flex flex-col gap-3 ${ANCHOR}`}>
+              <h2 className="text-xl leading-[1.15] font-bold text-(--story-accent)">
+                {CASE_STUDY_LABELS.summary}
+              </h2>
+              <Block block={{ type: 'items', items: summary }} />
+              {metrics.length > 0 && <Metrics metrics={metrics} />}
+            </section>
 
-        <div className="grid grid-cols-1 gap-12 md:grid-cols-[220px_1fr]">
-          <aside className="hidden md:block">
-            <div className="sticky top-32">
-              <SectionNav items={navItems} />
-            </div>
-          </aside>
-
-          <div className="space-y-16 md:space-y-24">
             {sections.map((section) => (
-              <section key={section.id} id={section.id} className="scroll-mt-32">
-                <h2 className="mb-8 font-serif text-display-md italic text-black">
-                  {section.title}
-                </h2>
-                <div className="space-y-5">
-                  {section.blocks.map((block, i) => (
-                    <Block key={i} block={block} />
-                  ))}
+              <section key={section.id} id={section.id} className={`flex flex-col gap-4 ${ANCHOR}`}>
+                <div className="flex flex-col gap-1.5">
+                  <p className="text-xl leading-[1.15] font-bold">{section.label}</p>
+                  <h2 className="text-[2.125rem] leading-[1.15] font-medium">{section.title}</h2>
                 </div>
+                {section.blocks.map((block, index) => (
+                  <Block key={index} block={block} />
+                ))}
               </section>
             ))}
 
-            <p className="border-t border-secondary pt-8 text-sm text-tertiary">{footnote}</p>
-          </div>
-        </div>
-
-        {nextProject && (
-          <div className="mt-16 pt-10 md:mt-32 md:pt-16 border-t border-secondary">
-            <p className="mb-8 text-xl font-serif italic font-medium text-tertiary">
-              Next case study
+            <p className="text-xs leading-[1.3] text-(--story-muted,var(--color-neutral-46))">
+              {footnote}
             </p>
-            <NextCaseStudyCard project={nextProject} />
           </div>
-        )}
+        </Container>
+      </article>
+
+      <Container className="pt-6 pb-6 lg:pt-40 lg:pb-8">
+        <p className="text-xl font-bold lg:text-4xl">{STORY_LABELS.next}</p>
       </Container>
-    </div>
+      <StoryBlock story={getNextStory(slug)} />
+    </main>
   )
 }
