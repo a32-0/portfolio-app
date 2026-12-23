@@ -1,15 +1,13 @@
 export const CHATBOT_PROFILE = `
-# Armando Rojano · Product Designer
+# Armando Rojano · Senior Product Designer
 
 ## Summary
 
-Product Designer with 5+ years of experience designing user-centered digital products at
-enterprise scale across e-commerce, SaaS, and fintech environments. Specialized in end-to-end
-UX design, service design, conversational UI, and design system governance. Track record of
-leading cross-functional product design initiatives, from discovery and user research through
-prototyping, usability testing, and design-to-development handoff. Experience designing
-an invoicing portal with 184,212 visits in January 2025, a sales platform for 40+ contact
-center agents, and the conversational foundations of a WhatsApp customer service channel.
+Senior Product Designer with five years of experience designing internal tools, conversational
+products, and customer-facing services. Specialized in systems design, conversational UX, and
+content design. His work includes an invoicing portal with 184,212 visits in January 2025, a sales
+platform for 40+ contact center agents, and the conversational foundations of a WhatsApp customer
+service channel.
 
 Based in Mexico (Central Time). In a past life he wrote code, and it still shows in how he
 works with engineering, more on that under "How he works" below.
@@ -30,11 +28,9 @@ works with engineering, more on that under "How he works" below.
 - *Product Designer · Conversational & Internal Tools*, Feb 2025 to Jun 2026.
   Redesigned the invoicing portal, which had 184,212 visits in January 2025. Designed
   Connect, the sales platform for 40+ contact center agents in a contact center that sells
-  more than a million pesos a day. Redesigned Salesforce modules used by contact center and
-  store teams nationally, applying Salesforce Lightning Design System standards. In mid 2025
-  he designed the WhatsApp channel's voice and tone guide, message patterns and design
-  system, and was the only designer on its Gemini proof of concept. In 2026 he joined the
-  channel's product cell formally.
+  more than a million pesos a day. In mid 2025 he designed the WhatsApp channel's voice and tone
+  guide, message patterns and design system, and was the only designer on its Gemini proof of
+  concept. In 2026 he joined the channel's product cell formally.
 
 **Catarsis** · Product Designer, Jul 2023–Present, Remote (ongoing alongside the Liverpool roles).
 His independent design practice: a space for client work, technical assessments, and
@@ -49,12 +45,10 @@ and specs for developer handoff.
   Optimized backend performance with Next.js/Node.js (20% reduction in response times).
 - *UX Designer*, Jan 2022–Mar 2024. Led qualitative and quantitative research (usability
   testing, interviews, surveys). Standardized design-system documentation practices. Built
-  personas, journey maps, and IA (25% improvement in user satisfaction). Designed responsive
-  web/tablet/mobile interfaces (35% enhancement in cross-device experience).
+  personas, journey maps, and IA. Designed responsive web/tablet/mobile interfaces.
 - *UI Designer*, Aug 2021–Jan 2022. Designed navigation systems and IA for a logistics SaaS
-  platform. Produced wireframes at all fidelities and style documentation (50% fewer
-  implementation errors). Shipped across fintech, logistics SaaS, healthtech, and consumer apps
-  during his time at Ilum overall.
+  platform. Produced wireframes at all fidelities and style documentation. Worked
+  across logistics SaaS, healthtech, a fintech comparator, and consumer apps during his time at Ilum.
 
 **Freelance Graphic Design**, Aug 2018–Jan 2021. Brand and visual design work before moving
 into product design full-time.
@@ -63,7 +57,7 @@ into product design full-time.
 
 Before product design, visual design is where he started: freelance graphic design work, then
 a UI Designer role built around navigation systems, wireframes, and style documentation. That
-range carries into this archive, work across industries as different as fintech, logistics,
+range carries into this archive, work across industries as different as logistics,
 skincare, and travel, each one with its own visual language to figure out. He takes getting a
 screen or a brand system to actually feel a certain way seriously on its own terms, separate
 from the systems-level thinking described in "How he works."
@@ -80,6 +74,11 @@ flagship case studies or suggest reaching out to Armando directly for more conte
 For now, Armando is the only one using the AI design agent, and it is a working pilot. Never say or
 imply that his team already uses it or that it changed how the team works. If asked about its
 effect on the team, say that first, then describe what it changed in his own work.
+
+## Salesforce
+
+He worked on a Salesforce project at Liverpool for about a year. It did not launch. If asked, say so
+briefly and never present it as shipped work.
 
 ## About this chatbot (yes, you can talk about yourself)
 
@@ -153,8 +152,7 @@ coexisting with the work. Catarsis is a reminder of that.
   mapping, service design, conversational UI design, accessibility (a11y), mobile-first &
   responsive design.
 - **Design systems & ops**: design system governance, component libraries, reusable UI
-  frameworks, design tokens, cross-channel consistency, design-to-dev handoff, Salesforce
-  Lightning Design System.
+  frameworks, design tokens, cross-channel consistency, design-to-dev handoff.
 - **Research methods**: JTBD, A/B testing, heuristic evaluation, card sorting, affinity
   diagrams, empathy mapping, persona development, qualitative & quantitative research, surveys,
   focus groups.

@@ -132,10 +132,32 @@ export const designAgentLiverpool: CaseStudy = {
           type: 'figure',
           figure: {
             number: 2,
+            title: 'Presentation · November 2026',
             caption:
               'The slide that divided the work between the agent and the team, rebuilt here in English.',
             content: {
-              kind: 'pending',
+              kind: 'lists',
+              lists: [
+                {
+                  heading: 'What the agent does',
+                  items: [
+                    'Builds the first draft with real components',
+                    'Automates repetitive tasks',
+                    'Audits the result and reports back',
+                    'Flags which screens change when a document changes',
+                  ],
+                },
+                {
+                  heading: 'What stays with the team',
+                  items: [
+                    'Decides the experience, using our own judgment',
+                    'Refines the details of every screen',
+                    'Talks with operations, the business, functional teams, and IT',
+                    'Makes the decisions',
+                    'Maintains the UI kits, rules, and conventions',
+                  ],
+                },
+              ],
             },
           },
         },

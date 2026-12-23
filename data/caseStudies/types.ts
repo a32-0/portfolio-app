@@ -26,6 +26,18 @@ export type CaseStudyNoteGroup = {
   note?: string
 }
 
+export type CaseStudyFlowStep = {
+  label: string
+  translation?: string
+  text: string
+  backToPrevious?: string
+}
+
+export type CaseStudyList = {
+  heading: string
+  items: string[]
+}
+
 export type CaseStudyTableCell = string | { text: string; translation: string }
 
 export type CaseStudyFigureContent =
@@ -39,6 +51,8 @@ export type CaseStudyFigureContent =
     }
   | { kind: 'bars'; bars: { label: string; value: number }[] }
   | { kind: 'notes'; groups: CaseStudyNoteGroup[] }
+  | { kind: 'flow'; steps: CaseStudyFlowStep[] }
+  | { kind: 'lists'; lists: CaseStudyList[] }
 
 export type CaseStudyFigure = {
   number: number

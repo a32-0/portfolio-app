@@ -306,10 +306,34 @@ export const connectLiverpool: CaseStudy = {
           type: 'figure',
           figure: {
             number: 3,
+            title: 'Connect · Folio states',
             caption:
               'The life of a folio. It closes when the customer buys, when an agent closes it by hand, or after 48 hours.',
             content: {
-              kind: 'pending',
+              kind: 'flow',
+              steps: [
+                {
+                  label: 'Created',
+                  translation: 'Creado',
+                  text: 'An agent starts helping a customer.',
+                },
+                {
+                  label: 'Active',
+                  translation: 'Activo',
+                  text: 'The call is in progress.',
+                },
+                {
+                  label: 'Open',
+                  translation: 'Abierto',
+                  text: 'The customer hangs up without buying. Any agent can resume the folio.',
+                  backToPrevious: 'Resumed by any agent',
+                },
+                {
+                  label: 'Closed',
+                  translation: 'Cerrado',
+                  text: 'The customer buys, an agent closes it by hand, or 48 hours pass.',
+                },
+              ],
             },
           },
         },

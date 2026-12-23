@@ -8,7 +8,7 @@ export const CHAT_WELCOME_MESSAGE =
 export const INITIAL_SUGGESTIONS = [
   'Give me the 30-second version of his experience',
   'Why did one form take ten pages?',
-  'How do you design for a bot that writes its own replies?',
+  'How does he design for a bot that writes its own replies?',
 ]
 
 export const STORY_SUGGESTIONS: Record<string, string[]> = {
@@ -18,19 +18,19 @@ export const STORY_SUGGESTIONS: Record<string, string[]> = {
     'What would he do differently on invoicing?',
   ],
   'whatsapp-liverpool': [
-    'How do you design for a bot that writes its own replies?',
+    'How does he design for a bot that writes its own replies?',
     'Why does the WhatsApp voice avoid slang?',
     'What stayed when WhatsApp moved to Gemini?',
   ],
   'connect-liverpool': [
     'Why does a Connect folio close after 48 hours?',
     'What got cut from Connect?',
-    'How much does Connect sell per day?',
+    'What does a sales call leave behind in Connect?',
   ],
   'onkkos-archive': [
     "Why did Onkko's Archive move from web to desktop?",
     "How did players react to the AI in Onkko's Archive?",
-    "Who wrote the code for Onkko's Archive?",
+    'Why does the app read a profile only every twelve hours?',
   ],
   'design-agent-liverpool': [
     'Why did he build an AI design agent?',

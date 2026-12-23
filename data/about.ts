@@ -20,7 +20,7 @@ export const aboutSection: AboutSection = {
       { text: 'Liverpool', href: 'https://www.linkedin.com/company/elpuertodeliverpool' },
       ', designing their billing portal, a sales tool for call center agents, and a WhatsApp customer service channel where language is the primary design material. Before that, at ',
       { text: 'Ilum', href: 'https://www.linkedin.com/company/ilum-prosperity-sherpas/' },
-      ', I shipped across fintech, logistics SaaS, healthtech, and consumer apps.',
+      ', I worked across logistics SaaS, healthtech, a fintech comparator, and consumer apps.',
     ],
     'What drives me is the gap between how hard something is to build and how simple it should feel to use. I used to write code, and it still shapes how I design.',
   ],

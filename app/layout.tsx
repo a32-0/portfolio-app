@@ -24,7 +24,7 @@ const lora = Lora({
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
-    default: 'Armando Rojano | Product Designer',
+    default: SITE_NAME,
     template: '%s | Armando Rojano',
   },
   description: SITE_DESCRIPTION,

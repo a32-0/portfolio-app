@@ -52,6 +52,18 @@ function figureText(figure: CaseStudyFigure): string[] {
     )
   } else if (content.kind === 'bars') {
     content.bars.forEach((bar) => lines.push(`- ${bar.label}: ${bar.value}`))
+  } else if (content.kind === 'flow') {
+    content.steps.forEach((step, i) => {
+      lines.push(`- ${step.label}: ${step.text}`)
+      if (step.backToPrevious) {
+        lines.push(`- ${step.label} back to ${content.steps[i - 1].label}: ${step.backToPrevious}`)
+      }
+    })
+  } else if (content.kind === 'lists') {
+    content.lists.forEach((list) => {
+      lines.push(`- ${list.heading}`)
+      list.items.forEach((item) => lines.push(`  - ${item}`))
+    })
   } else {
     content.groups.forEach((group) => {
       if (group.heading) lines.push(`- ${group.heading}`)

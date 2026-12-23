@@ -62,7 +62,7 @@ export const stories: Story[] = [
     kind: 'panel',
     image: { src: `${IMAGES}/connect-liverpool/fig-2-open-folio.png`, width: 1144, height: 774 },
   }),
-  fromCaseStudy(onkkosArchive, '“Ew, AI. Not letting it anywhere near my account.”', {
+  fromCaseStudy(onkkosArchive, 'The wiki had every answer except where to start.', {
     kind: 'phones',
     images: ['where-to-start', 'whats-new', 'step-by-step'].map((name) => ({
       src: `${IMAGES}/onkkos-archive/${name}.png`,
@@ -72,7 +72,7 @@ export const stories: Story[] = [
   }),
   fromCaseStudy(
     designAgentLiverpool,
-    'We used the same AI. The difference was whose judgment it followed.',
+    'The screens looked finished. UX had not made the decisions.',
     {
       kind: 'card',
       image: { src: `${IMAGES}/design-agent-liverpool/home-agent.png`, width: 786, height: 1144 },

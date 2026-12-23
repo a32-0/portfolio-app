@@ -151,6 +151,56 @@ function NoteCard({ group }: { group: CaseStudyNoteGroup }) {
   )
 }
 
+function FigureFlow({ content }: { content: ContentOf<'flow'> }) {
+  return (
+    <ol className="flex flex-col gap-2 text-[0.9375rem] leading-[1.35] text-black" role="list">
+      {content.steps.map((step, index) => (
+        <li key={step.label} className="flex flex-col gap-2">
+          {index > 0 && (
+            <div className="flex items-center gap-6 px-4">
+              <span aria-hidden="true">↓</span>
+              {step.backToPrevious && (
+                <span className="flex items-center gap-2 text-xs font-medium">
+                  <span aria-hidden="true" className="text-[0.9375rem]">
+                    ↑
+                  </span>
+                  {step.backToPrevious}
+                </span>
+              )}
+            </div>
+          )}
+          <div className="flex flex-col gap-1 rounded-[10px] bg-white p-4">
+            <p className="font-semibold">
+              {step.label}
+              {step.translation && (
+                <span className="text-xs font-normal text-tertiary"> ({step.translation})</span>
+              )}
+            </p>
+            <p>{step.text}</p>
+          </div>
+        </li>
+      ))}
+    </ol>
+  )
+}
+
+function FigureLists({ content }: { content: ContentOf<'lists'> }) {
+  return (
+    <div className="grid gap-3 text-[0.9375rem] leading-[1.35] text-black sm:grid-cols-2">
+      {content.lists.map((list) => (
+        <div key={list.heading} className="flex flex-col gap-3 rounded-[10px] bg-white p-4">
+          <p className="font-semibold">{list.heading}</p>
+          <ul className="flex list-disc flex-col gap-2 pl-4.5 marker:text-(--story-figure-accent,var(--story-accent))">
+            {list.items.map((item) => (
+              <li key={item}>{item}</li>
+            ))}
+          </ul>
+        </div>
+      ))}
+    </div>
+  )
+}
+
 function FigureContent({ figure }: Props) {
   const { content } = figure
   switch (content.kind) {
@@ -168,6 +218,10 @@ function FigureContent({ figure }: Props) {
           ))}
         </div>
       )
+    case 'flow':
+      return <FigureFlow content={content} />
+    case 'lists':
+      return <FigureLists content={content} />
     case 'pending':
       return null
   }
