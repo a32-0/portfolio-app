@@ -18,14 +18,6 @@ export function CloseIcon() {
   )
 }
 
-export function MenuIcon() {
-  return (
-    <svg {...iconProps}>
-      <path d="M4 7h16M4 12h16M4 17h16" />
-    </svg>
-  )
-}
-
 export function ArrowUpIcon() {
   return (
     <svg {...iconProps}>

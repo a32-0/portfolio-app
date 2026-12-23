@@ -1,19 +1,17 @@
-import { CHAT_NAME_PARTS } from '@/data/chatbot/ui'
+import type { MouseEventHandler } from 'react'
+import { CHAT_NAME } from '@/data/chatbot/ui'
 import IconButton from '@/components/ui/IconButton'
 import { CloseIcon } from '@/components/ui/icons'
 
 type Props = {
-  onClose: () => void
+  onClose: MouseEventHandler<HTMLButtonElement>
 }
 
 export default function ChatHeader({ onClose }: Props) {
   return (
-    <div className="bg-chat-surface text-chat-text flex h-12 shrink-0 items-center justify-between rounded-[30px] px-6 sm:h-20">
-      <span className="text-base md:text-xl">
-        <span className="font-medium">{CHAT_NAME_PARTS.primary}</span>
-        <span className="font-light">{CHAT_NAME_PARTS.secondary}</span>
-      </span>
-      <IconButton onClick={onClose} label="Close chat" size="sm" className="sm:h-12 sm:w-12">
+    <div className="border-chat-divider text-chat-text -mx-4 box-content flex h-18 shrink-0 items-center justify-between border-b px-4 sm:-mx-6 sm:px-6 lg:h-20">
+      <span className="text-xl font-bold">{CHAT_NAME}</span>
+      <IconButton onClick={onClose} label="Close chat">
         <CloseIcon />
       </IconButton>
     </div>

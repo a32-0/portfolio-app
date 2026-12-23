@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useRef, useState, type RefObject } from 'react'
 
 type ScrollLockSnapshot = {
   overflow: string
@@ -8,22 +8,27 @@ type ScrollLockSnapshot = {
   offset: number
 }
 
-export function useNavScroll(isOverlayOpen: boolean) {
+export function useNavScroll(isOverlayOpen: boolean, barRef: RefObject<HTMLElement | null>) {
   const [isScrolled, setIsScrolled] = useState(false)
-  const [isFooterVisible, setIsFooterVisible] = useState(false)
+  const [isOverFooter, setIsOverFooter] = useState(false)
   const scrollLock = useRef<ScrollLockSnapshot | null>(null)
 
   useEffect(() => {
     const onScroll = () => {
       if (scrollLock.current) return
       setIsScrolled(window.scrollY > 12)
-      const atBottom = window.innerHeight + window.scrollY >= document.body.scrollHeight - 50
-      setIsFooterVisible(atBottom)
+      const footer = document.getElementById('footer')
+      const navHeight = barRef.current?.offsetHeight ?? 0
+      setIsOverFooter(!!footer && footer.getBoundingClientRect().top <= navHeight)
     }
     onScroll()
     window.addEventListener('scroll', onScroll, { passive: true })
-    return () => window.removeEventListener('scroll', onScroll)
-  }, [])
+    window.addEventListener('resize', onScroll)
+    return () => {
+      window.removeEventListener('scroll', onScroll)
+      window.removeEventListener('resize', onScroll)
+    }
+  }, [barRef])
 
   const release = (restoreScroll: boolean) => {
     const lock = scrollLock.current
@@ -59,5 +64,5 @@ export function useNavScroll(isOverlayOpen: boolean) {
     return () => release(true)
   }, [isOverlayOpen])
 
-  return { isScrolled, isFooterVisible, release }
+  return { isScrolled, isOverFooter, release }
 }

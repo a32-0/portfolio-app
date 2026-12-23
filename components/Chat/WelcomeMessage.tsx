@@ -8,11 +8,11 @@ type Props = {
 
 export default function WelcomeMessage({ children, isLive = false }: Props) {
   return (
-    <div className="mx-auto flex w-96 max-w-full flex-col items-center">
-      <div className="flex items-center justify-center gap-2 p-2">
-        <Logo size={40} animation={isLive ? 'staring' : 'rest'} />
-      </div>
-      <div className="text-chat-text self-stretch py-2 pr-2 text-center text-xl">{children}</div>
+    <div className="flex flex-col items-start gap-6">
+      <Logo size={48} animation={isLive ? 'staring' : 'rest'} />
+      <p className="text-chat-text text-2xl leading-[1.15] font-bold tracking-[-0.02em] sm:text-[1.75rem]">
+        {children}
+      </p>
     </div>
   )
 }

@@ -1,27 +1,28 @@
+export type TimelineEntry = {
+  company: string
+  role: string
+  dates: string
+}
+
 export type HeroData = {
-  title: {
-    serif: string
-    sans: string
-  }
-  subtitle: string
-  ctas: {
-    label: string
-    href: string
-    external?: boolean
-  }[]
+  greeting: string
+  headline: string
+  intro: string
+  timeline: TimelineEntry[]
 }
 
 export const hero: HeroData = {
-  title: {
-    serif: 'Product Designer',
-    sans: ' building scalable systems across high-traffic retail and conversational platforms',
-  },
-  subtitle:
-    'I design at the intersection of clarity, behavior, and code. Making necessary complexity feel simple to use.',
-  ctas: [
+  greeting: "Hi, I'm Armando, a Senior Product Designer.",
+  headline: 'I design internal tools and conversational products, down to the rules they run on.',
+  intro:
+    "I specialize in systems design, conversational UX, and content design, mostly for products with complicated operations behind them. I've also worked as a researcher and a UX Engineer, so I can follow a product from the first interviews to the front-end.",
+  timeline: [
     {
-      label: 'Selected work',
-      href: '/#work',
+      company: 'El Puerto de Liverpool',
+      role: 'Senior Product Designer',
+      dates: '2025 to present',
     },
+    { company: 'Catarsis', role: 'Independent Product Designer', dates: '2023 to present' },
+    { company: 'Ilum Prosperity Sherpas', role: 'UX Engineer', dates: '2021 to 2025' },
   ],
 }

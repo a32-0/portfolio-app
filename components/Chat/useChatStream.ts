@@ -1,23 +1,31 @@
 'use client'
 
 import { useCallback, useRef, useState } from 'react'
-import { SUGGESTIONS_MARKER } from '@/lib/chatbot/constants'
+import { SOURCES_MARKER, SUGGESTIONS_MARKER } from '@/lib/chatbot/constants'
 
 export type ChatMessage = {
   id: string
   role: 'user' | 'assistant'
   content: string
+  sources?: string[]
 }
 
-function parseSuggestions(raw: string): string[] {
-  return raw
+function parseTail(raw: string, allowedSources: ReadonlySet<string>) {
+  const lines = raw
     .split('\n')
     .map((line) => line.trim())
-    .filter(Boolean)
-    .slice(0, 3)
+    .filter((line) => line && line !== SOURCES_MARKER)
+  const isSource = (line: string) => line.startsWith('/work/')
+  return {
+    sources: [...new Set(lines.filter((line) => isSource(line) && allowedSources.has(line)))].slice(
+      0,
+      2,
+    ),
+    suggestions: lines.filter((line) => !isSource(line)).slice(0, 3),
+  }
 }
 
-export function useChatStream() {
+export function useChatStream(allowedSources: ReadonlySet<string>) {
   const [messages, setMessages] = useState<ChatMessage[]>([])
   const [suggestions, setSuggestions] = useState<string[]>([])
   const [isLoading, setIsLoading] = useState(false)
@@ -91,7 +99,16 @@ export function useChatStream() {
       applyDisplay(true)
 
       if (markerIndex !== -1) {
-        setSuggestions(parseSuggestions(accumulated.slice(markerIndex + SUGGESTIONS_MARKER.length)))
+        const tail = parseTail(
+          accumulated.slice(markerIndex + SUGGESTIONS_MARKER.length),
+          allowedSources,
+        )
+        setSuggestions(tail.suggestions)
+        if (tail.sources.length > 0) {
+          setMessages((prev) =>
+            prev.map((m) => (m.id === assistantId ? { ...m, sources: tail.sources } : m)),
+          )
+        }
       }
     } catch (err) {
       setError(err instanceof Error ? err.message : 'Something went wrong. Please try again.')
@@ -100,7 +117,7 @@ export function useChatStream() {
       setIsLoading(false)
       isLoadingRef.current = false
     }
-  }, [])
+  }, [allowedSources])
 
   return { messages, suggestions, sendMessage, isLoading, error }
 }

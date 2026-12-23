@@ -3,28 +3,36 @@ import type { NavLink } from '@/data/navigation'
 
 type NavLinksProps = {
   links: NavLink[]
-  variant: 'desktop' | 'mobile'
-  onNavigate: (href: string) => void
+  pathname: string
 }
 
-const VARIANT_CLASS: Record<NavLinksProps['variant'], string> = {
-  desktop: 'hidden md:inline link-hover-underline hover:opacity-70',
-  mobile: 'py-2 text-3xl link-hover-underline hover:opacity-70',
-}
+const LINK = 'px-3 py-4 link-hover-underline hover:opacity-70 md:px-4'
 
-export default function NavLinks({ links, variant, onNavigate }: NavLinksProps) {
+export default function NavLinks({ links, pathname }: NavLinksProps) {
   return (
     <>
-      {links.map((link) => (
-        <Link
-          key={link.label}
-          href={link.href}
-          onClick={() => onNavigate(link.href)}
-          className={VARIANT_CLASS[variant]}
-        >
-          {link.label}
-        </Link>
-      ))}
+      {links.map(({ label, href, hiddenOnMobile }) =>
+        href.startsWith('/') ? (
+          <Link
+            key={href}
+            href={href}
+            aria-current={pathname === href ? 'page' : undefined}
+            className={LINK}
+          >
+            {label}
+          </Link>
+        ) : (
+          <a
+            key={href}
+            href={href}
+            target="_blank"
+            rel="noreferrer"
+            className={`${LINK} ${hiddenOnMobile ? 'hidden md:inline' : ''}`}
+          >
+            {label} ↗
+          </a>
+        )
+      )}
     </>
   )
 }

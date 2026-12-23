@@ -1,140 +1,126 @@
-import Image from 'next/image'
-import type { CaseStudy } from '@/data/caseStudies/types'
-import { caseStudyProjects } from '@/data/caseStudyProjects'
+import type { CaseStudy, CaseStudyBlock, CaseStudyMetric } from '@/data/caseStudies/types'
+import { CASE_STUDY_LABELS } from '@/data/caseStudies/labels'
+import { getNextStory, STORY_LABELS, type Story } from '@/data/stories'
+import { STORY_THEME_CLASS } from '@/data/storyThemes'
 import Container from '@/components/Container'
-import Button from '@/components/ui/Button'
-import NextCaseStudyCard from './NextCaseStudyCard'
+import StoryBlock from '@/components/Story/StoryBlock'
+import CaseStudyFigure from './CaseStudyFigure'
+import Footnote from './Footnote'
+import DropCapParagraph from './DropCapParagraph'
 import SectionNav from './SectionNav'
+import StoryHeader from './StoryHeader'
 
 type Props = {
   caseStudy: CaseStudy
+  story: Story
 }
 
-export default function CaseStudyPage({ caseStudy }: Props) {
-  const { slug, title, subtitle, overview, metrics, sections, footnote } = caseStudy
+const SUMMARY_ID = 'tldr'
+const INK = 'text-(--story-ink,var(--color-black))'
+const BODY = 'text-body text-(--story-body,var(--color-neutral-20))'
+const ANCHOR = 'scroll-mt-36 lg:scroll-mt-24'
 
-  const navItems = sections.map((s) => ({ id: s.id, label: s.label }))
-  const currentIndex = caseStudyProjects.findIndex((p) => p.slug === slug)
-  const nextProject = caseStudyProjects[(currentIndex + 1) % caseStudyProjects.length]
-
+function Metrics({ metrics }: { metrics: CaseStudyMetric[] }) {
   return (
-    <div className="bg-white pb-16 md:pb-32">
-      <Container className="pt-24">
-        <div className="mb-8 md:mb-12">
-          <Button href="/#work">← Back</Button>
+    <dl className="grid gap-x-5 gap-y-3 sm:grid-cols-2">
+      {metrics.map((metric) => (
+        <div key={metric.label} className="flex flex-col-reverse justify-end gap-1.5">
+          <dt className="text-base leading-[1.4] text-(--story-body,var(--color-neutral-20))">
+            {metric.label}
+          </dt>
+          <dd className="bg-highlight-main text-metric font-medium text-black">{metric.value}</dd>
         </div>
+      ))}
+    </dl>
+  )
+}
 
-        <div className="mb-10 md:mb-16">
-          <h1 className="mb-4 font-serif text-display-lg italic text-black">{title}</h1>
-          <p className="text-xl text-tertiary">{subtitle}</p>
-        </div>
-
-        <div className="mb-10 md:mb-16 border-t border-secondary pt-12">
-          <p className="text-lg tracking-normal text-black">{overview}</p>
-        </div>
-
-        <div className="mb-12 md:mb-20 grid grid-cols-2 gap-8 border-t border-secondary pt-12 md:grid-cols-4">
-          {metrics.map((m) => (
-            <div key={m.label}>
-              <p className="mb-1 font-sans text-display-md font-bold text-primary">{m.value}</p>
-              <p className="font-medium text-black">{m.label}</p>
-              {m.delta && <p className="mt-0.5 text-tertiary">{m.delta}</p>}
+function Block({ block }: { block: CaseStudyBlock }) {
+  switch (block.type) {
+    case 'paragraph':
+      return <p className={BODY}>{block.text}</p>
+    case 'items':
+      return (
+        <dl className="flex flex-col gap-4">
+          {block.items.map((item) => (
+            <div key={item.label} className={`flex flex-col gap-1.5 ${BODY}`}>
+              <dt className="font-bold text-(--story-accent)">{item.label}</dt>
+              <dd>{item.text}</dd>
             </div>
           ))}
-        </div>
+        </dl>
+      )
+    case 'metrics':
+      return <Metrics metrics={block.metrics} />
+    case 'figure':
+      return <CaseStudyFigure figure={block.figure} />
+    case 'quote':
+      return (
+        <blockquote className="bg-highlight-main text-xl leading-[1.4] font-medium text-black">
+          {block.text}
+        </blockquote>
+      )
+  }
+}
 
-        <div className="grid grid-cols-1 gap-12 md:grid-cols-[220px_1fr]">
-          <aside className="hidden md:block">
-            <div className="sticky top-32">
-              <SectionNav items={navItems} />
-            </div>
-          </aside>
+export default function CaseStudyPage({ caseStudy, story }: Props) {
+  const { slug, standfirst, opening, summary, metrics, sections, footnote, footnoteLinks } =
+    caseStudy
+  const navItems = [
+    { id: SUMMARY_ID, label: CASE_STUDY_LABELS.summary },
+    ...sections.map(({ id, label }) => ({ id, label })),
+  ]
 
-          <div className="space-y-16 md:space-y-24">
+  return (
+    <main
+      className={`bg-(--story-page,var(--color-white)) ${INK} ${STORY_THEME_CLASS[story.theme]}`}
+    >
+      <article>
+        <StoryHeader story={story} standfirst={standfirst} />
+
+        <Container className="lg:grid lg:grid-cols-[270fr_910fr] lg:gap-x-5 lg:pt-4">
+          <SectionNav items={navItems} />
+
+          <div className="flex max-w-155 flex-col gap-8 py-10 lg:py-0">
+            {opening.map((text, index) =>
+              index === opening.length - 1 ? (
+                <DropCapParagraph key={text} text={text} />
+              ) : (
+                <p key={text} className="text-xl leading-[1.4]">
+                  {text}
+                </p>
+              )
+            )}
+
+            <section id={SUMMARY_ID} className={`flex flex-col gap-3 ${ANCHOR}`}>
+              <h2 className="text-label font-bold text-(--story-accent)">
+                {CASE_STUDY_LABELS.summary}
+              </h2>
+              <Block block={{ type: 'items', items: summary }} />
+              {metrics.length > 0 && <Metrics metrics={metrics} />}
+            </section>
+
             {sections.map((section) => (
-              <section key={section.id} id={section.id} className="scroll-mt-32">
-                <h2 className="mb-8 font-serif text-display-md italic text-black">
-                  {section.title}
-                </h2>
-
-                {section.body && (
-                  <div className="space-y-5">
-                    {section.body.map((p, i) => (
-                      <p key={i} className="text-lg text-black">
-                        {p}
-                      </p>
-                    ))}
-                  </div>
-                )}
-
-                {section.image &&
-                  (section.image !== 'placeholder' ? (
-                    <div className="my-10 w-full rounded-xl overflow-hidden bg-quaternary">
-                      <Image
-                        src={section.image}
-                        alt=""
-                        width={section.imageWidth ?? 1200}
-                        height={section.imageHeight ?? 800}
-                        sizes="(max-width: 768px) 100vw, (max-width: 1264px) 75vw, 932px"
-                        quality={90}
-                        className="w-full h-auto"
-                      />
-                    </div>
-                  ) : (
-                    <div className="my-10 w-full rounded-xl overflow-hidden bg-quaternary">
-                      <div className="flex aspect-video items-center justify-center">
-                        <span className="text-sm text-secondary">—</span>
-                      </div>
-                    </div>
-                  ))}
-
-                {section.subsections && (
-                  <div className="mt-10 space-y-10">
-                    {section.subsections.map((sub) => (
-                      <div key={sub.title}>
-                        <h3 className="mb-4 text-xl font-semibold text-black">{sub.title}</h3>
-                        <div className="space-y-5">
-                          {sub.body.map((p, i) => (
-                            <p key={i} className="text-lg text-black">
-                              {p}
-                            </p>
-                          ))}
-                        </div>
-                        {sub.items && (
-                          <ul className="mt-6 space-y-3" role="list">
-                            {sub.items.map((item, i) => (
-                              <li key={i} className="flex gap-3 text-lg text-black">
-                                <span
-                                  aria-hidden
-                                  className="mt-2.5 h-1.5 w-1.5 shrink-0 rounded-full bg-primary"
-                                />
-                                <span className="">{item}</span>
-                              </li>
-                            ))}
-                          </ul>
-                        )}
-                      </div>
-                    ))}
-                  </div>
-                )}
+              <section key={section.id} id={section.id} className={`flex flex-col gap-4 ${ANCHOR}`}>
+                <div className="flex flex-col gap-1.5">
+                  <p className="text-label font-bold">{section.label}</p>
+                  <h2 className="text-section font-medium">{section.title}</h2>
+                </div>
+                {section.blocks.map((block, index) => (
+                  <Block key={index} block={block} />
+                ))}
               </section>
             ))}
 
-            {footnote && (
-              <p className="border-t border-secondary pt-8 text-sm text-tertiary">{footnote}</p>
-            )}
+            <Footnote text={footnote} links={footnoteLinks} />
           </div>
-        </div>
+        </Container>
+      </article>
 
-        {nextProject && (
-          <div className="mt-16 pt-10 md:mt-32 md:pt-16 border-t border-secondary">
-            <p className="mb-8 text-xl font-serif italic font-medium text-tertiary">
-              Next case study
-            </p>
-            <NextCaseStudyCard project={nextProject} />
-          </div>
-        )}
+      <Container className="pt-6 pb-6 lg:pt-40 lg:pb-8">
+        <p className="text-xl font-bold lg:text-4xl lg:leading-[1.2]">{STORY_LABELS.next}</p>
       </Container>
-    </div>
+      <StoryBlock story={getNextStory(slug)} />
+    </main>
   )
 }

@@ -14,3 +14,4 @@ export const MAX_HISTORY_MESSAGE_LENGTH = MAX_OUTPUT_TOKENS * 6
 export const RATE_LIMIT_REQUESTS = 8
 export const RATE_LIMIT_WINDOW = '1 h'
 export const SUGGESTIONS_MARKER = '§§§SUGGESTIONS§§§'
+export const SOURCES_MARKER = '§§§SOURCES§§§'

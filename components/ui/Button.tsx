@@ -4,11 +4,13 @@ import type { MouseEventHandler, ReactNode } from 'react'
 const TONE_SOLID = {
   primary: 'bg-primary text-white',
   teal: 'bg-complement-teal text-black',
+  white: 'bg-white text-primary',
 } as const
 
 const TONE_HOVER_FILL = {
   primary: '[--btn-hover-bg:var(--color-primary)] [--btn-hover-fg:var(--color-white)]',
   teal: '[--btn-hover-bg:var(--color-complement-teal)] [--btn-hover-fg:var(--color-black)]',
+  white: '[--btn-hover-bg:var(--color-white)] [--btn-hover-fg:var(--color-primary)]',
 } as const
 
 type Props = {
@@ -49,7 +51,7 @@ export default function Button({
   if (variant === 'gradient') {
     parts.push('bg-gradient-catarsis text-black transition-opacity hover:opacity-90')
   } else if (variant === 'solid') {
-    parts.push('transition-colors duration-200', TONE_SOLID[tone ?? 'primary'])
+    parts.push('transition-opacity duration-200 hover:opacity-80', TONE_SOLID[tone ?? 'primary'])
   } else {
     parts.push('btn-pill outline-1 -outline-offset-1')
     parts.push(outlineColor === 'white' ? 'outline-white text-white' : 'outline-black text-black')

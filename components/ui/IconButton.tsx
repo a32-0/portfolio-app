@@ -8,11 +8,10 @@ type Props = {
   disabled?: boolean
   className?: string
   size?: 'md' | 'sm'
-  'aria-expanded'?: boolean
 }
 
 const BASE_CLASSES =
-  'bg-primary text-white flex shrink-0 items-center justify-center rounded-full transition-opacity hover:opacity-80 disabled:pointer-events-none disabled:opacity-40'
+  'flex shrink-0 items-center justify-center rounded-full bg-primary text-white transition-opacity hover:opacity-80 disabled:pointer-events-none disabled:opacity-40'
 
 const SIZE_CLASSES = {
   md: 'h-12 w-12',

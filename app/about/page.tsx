@@ -1,6 +1,5 @@
 import type { Metadata } from 'next'
 
-import Container from '@/components/Container'
 import DesignPrinciples from '@/components/About/DesignPrinciples'
 import About from '@/components/About/About'
 import { OG_IMAGE, OG_IMAGES, SITE_NAME } from '@/data/metadata'
@@ -35,11 +34,9 @@ export const metadata: Metadata = {
 
 export default function AboutPage() {
   return (
-    <main className="min-h-svh pt-24 sm:pt-32">
-      <Container className="flex flex-col gap-20 pb-12">
-        <About />
-        <DesignPrinciples />
-      </Container>
+    <main>
+      <About />
+      <DesignPrinciples />
     </main>
   )
 }

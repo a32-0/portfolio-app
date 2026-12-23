@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from 'react'
 import type { AnimationItem } from 'lottie-web'
 
-type LogoAnimation = 'rest' | 'default' | 'staring' | 'thinking'
+type LogoAnimation = 'rest' | 'staring' | 'thinking'
 
 type Props = {
   size?: number
@@ -12,14 +12,13 @@ type Props = {
 }
 
 const ANIMATION_PATHS: Record<Exclude<LogoAnimation, 'rest'>, string> = {
-  default: '/icons/Eyeball.json',
   staring: '/icons/Eyeball_Staring.json',
   thinking: '/icons/Eyeball_Thinking.json',
 }
 
 const FADE_MS = 300
 
-export default function Logo({ size = 40, animation = 'default', className = '' }: Props) {
+export default function Logo({ size = 40, animation = 'rest', className = '' }: Props) {
   const containerRef = useRef<HTMLDivElement>(null)
   const playerRef = useRef<AnimationItem | null>(null)
   const loadedPathRef = useRef<string | null>(null)

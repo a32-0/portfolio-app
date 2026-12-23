@@ -9,11 +9,11 @@ type Props = {
 
 export default function BotMessage({ children, className = '', isThinking = false }: Props) {
   return (
-    <div className="flex items-start">
-      <div className="shrink-0 p-2">
+    <div className="flex items-start gap-3">
+      <div className="shrink-0">
         <Logo size={24} animation={isThinking ? 'thinking' : 'rest'} />
       </div>
-      <div className={`flex-1 py-2 pr-2 text-base ${className}`}>{children}</div>
+      <div className={`min-w-0 flex-1 text-base leading-[1.45] ${className}`}>{children}</div>
     </div>
   )
 }
