@@ -1,3 +1,4 @@
+import { ANALYTICS_EVENTS } from '@/data/analytics'
 import type { CaseStudyFootnoteLink } from '@/data/caseStudies/types'
 
 type Props = {
@@ -25,6 +26,7 @@ export default function Footnote({ text, links = [] }: Props) {
           <a
             key={part.href}
             href={part.href}
+            data-umami-event={ANALYTICS_EVENTS.caseSource}
             target="_blank"
             rel="noreferrer"
             className="underline underline-offset-2 hover:text-(--story-accent)"

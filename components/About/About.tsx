@@ -24,7 +24,7 @@ function ParagraphText({ paragraph }: { paragraph: Paragraph }) {
 export default function About() {
   return (
     <section className="bg-white pt-18 lg:pt-20">
-      <Container className="flex flex-col gap-6 py-12 md:py-18 lg:py-25">
+      <Container className="flex flex-col gap-6 py-8 md:py-12 lg:py-16">
         <p className="text-base text-neutral-46 md:text-xl md:leading-[1.3] lg:text-2xl lg:leading-[1.3]">
           {aboutSection.greeting}
         </p>

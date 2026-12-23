@@ -8,6 +8,8 @@ import {
   LOADING_PHRASES,
   STORY_SUGGESTIONS,
 } from '@/data/chatbot/ui'
+import { ANALYTICS_EVENTS } from '@/data/analytics'
+import { trackEvent } from '@/lib/analytics'
 import type { ChatStream } from './useChatStream'
 import { useKeyboardInset } from './useKeyboardInset'
 import ChatHeader from './ChatHeader'
@@ -60,6 +62,7 @@ export default function ChatDrawer({ isOpen, onClose, chat, pathname, sources }:
   }, [messages, isLoading])
 
   const ask = (prompt: string) => {
+    trackEvent(ANALYTICS_EVENTS.chatQuestion)
     setAskedPathname(pathname)
     sendMessage(prompt)
   }

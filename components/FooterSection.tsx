@@ -1,4 +1,5 @@
 import Container from '@/components/Container'
+import { ANALYTICS_EVENTS } from '@/data/analytics'
 import { footerContent } from '@/data/footer'
 import { socialLinks } from '@/data/social'
 
@@ -17,6 +18,7 @@ export default function FooterSection() {
           </span>
           <a
             href={`mailto:${footerContent.contactEmail}`}
+            data-umami-event={ANALYTICS_EVENTS.emailFooter}
             className="text-display-2xl tracking-[-0.02em] lg:tracking-normal font-bold font-sans whitespace-nowrap text-white underline decoration-transparent hover:decoration-white transition-colors"
           >
             {footerContent.cta.serif}
@@ -38,6 +40,7 @@ export default function FooterSection() {
                 <a
                   key={link.label}
                   href={link.href}
+                  data-umami-event={link.event}
                   target={isExternal ? '_blank' : undefined}
                   rel={isExternal ? 'noreferrer' : undefined}
                   className="link-hover-underline transition hover:opacity-70"

@@ -1,4 +1,5 @@
 import Container from '@/components/Container'
+import { ANALYTICS_EVENTS } from '@/data/analytics'
 import { FIGMA_ACTIVITY, FIGMA_ACTIVITY_LABELS } from '@/data/figmaActivity'
 import { getFigmaActivity, type ActivityWeek } from '@/lib/figma-activity'
 
@@ -107,6 +108,7 @@ export default async function FigmaActivity() {
           </div>
           <a
             href={FIGMA_ACTIVITY.profileUrl}
+            data-umami-event={ANALYTICS_EVENTS.figmaActivity}
             target="_blank"
             rel="noreferrer"
             className="link-hover-underline text-base leading-[1.4] text-black"

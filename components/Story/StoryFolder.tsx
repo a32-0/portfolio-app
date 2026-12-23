@@ -3,6 +3,8 @@
 import type { ReactNode } from 'react'
 import { useRef, useState } from 'react'
 import { flushSync } from 'react-dom'
+import { ANALYTICS_EVENTS } from '@/data/analytics'
+import { trackEvent } from '@/lib/analytics'
 import { STORY_THEME_CLASS, type StoryTheme } from '@/data/storyThemes'
 
 export type StoryFolderItem = {
@@ -56,6 +58,7 @@ export default function StoryFolder({ id, items }: Props) {
 
   const choose = (slug: string) => {
     if (slug !== first.slug) {
+      trackEvent(ANALYTICS_EVENTS.storyTab)
       rememberFirst(slug)
       flushSync(() => setFirstSlug(slug))
       if (!prefersReducedMotion()) {
