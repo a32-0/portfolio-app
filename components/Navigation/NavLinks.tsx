@@ -11,7 +11,7 @@ const LINK = 'px-3 py-4 link-hover-underline hover:opacity-70 md:px-4'
 export default function NavLinks({ links, pathname }: NavLinksProps) {
   return (
     <>
-      {links.map(({ label, href, hiddenOnMobile }) =>
+      {links.map(({ label, href, hiddenOnMobile, event }) =>
         href.startsWith('/') ? (
           <Link
             key={href}
@@ -27,6 +27,7 @@ export default function NavLinks({ links, pathname }: NavLinksProps) {
             href={href}
             target="_blank"
             rel="noreferrer"
+            data-umami-event={event}
             className={`${LINK} ${hiddenOnMobile ? 'hidden md:inline' : ''}`}
           >
             {label} ↗

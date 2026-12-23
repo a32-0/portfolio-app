@@ -4,7 +4,7 @@ import { hero } from '@/data/hero'
 export default function Intro() {
   return (
     <section className="bg-white pt-18 lg:pt-20">
-      <Container className="flex flex-col gap-6 py-12 md:py-18 lg:py-25">
+      <Container className="flex flex-col gap-6 py-8 md:py-12 lg:py-16">
         <p className="text-base leading-[1.2] text-neutral-46 md:text-xl md:leading-[1.2] lg:text-2xl lg:leading-[1.3]">
           {hero.greeting}
         </p>

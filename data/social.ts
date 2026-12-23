@@ -1,8 +1,10 @@
+import { ANALYTICS_EVENTS, type AnalyticsEvent } from './analytics'
 import { footerContent } from './footer'
 
 export type SocialLink = {
   label: string
   href: string
+  event?: AnalyticsEvent
 }
 
 export const emailLink: SocialLink = {
@@ -11,6 +13,10 @@ export const emailLink: SocialLink = {
 }
 
 export const socialLinks: SocialLink[] = [
-  emailLink,
-  { label: 'LinkedIn', href: 'https://www.linkedin.com/in/armandorour/' },
+  { ...emailLink, event: ANALYTICS_EVENTS.emailFooter },
+  {
+    label: 'LinkedIn',
+    href: 'https://www.linkedin.com/in/armandorour/',
+    event: ANALYTICS_EVENTS.linkedinFooter,
+  },
 ]
