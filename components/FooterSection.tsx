@@ -12,12 +12,12 @@ export default function FooterSection() {
     >
       <Container className="flex flex-1 flex-col items-start justify-end gap-10 md:gap-20">
         <p className="max-w-200">
-          <span className="text-display-2xl font-medium font-sans text-white">
+          <span className="text-display-2xl tracking-[-0.02em] lg:tracking-normal font-medium font-sans text-white">
             {footerContent.cta.sans}
           </span>
           <a
             href={`mailto:${footerContent.contactEmail}`}
-            className="text-display-2xl font-medium font-sans text-white underline decoration-transparent hover:decoration-white transition-colors"
+            className="text-display-2xl tracking-[-0.02em] lg:tracking-normal font-bold font-sans whitespace-nowrap text-white underline decoration-transparent hover:decoration-white transition-colors"
           >
             {footerContent.cta.serif}
           </a>

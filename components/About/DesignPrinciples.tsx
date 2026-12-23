@@ -1,44 +1,30 @@
+import Container from '@/components/Container'
 import { designPrinciples } from '@/data/designPrinciples'
 
 export default function DesignPrinciples() {
-  const total = designPrinciples.principles.length
-
   return (
-    <section
-      id="design-principles"
-      className="inline-flex w-full flex-col items-start gap-8 scroll-mt-24"
-    >
-      <h2 className="text-display-lg font-medium font-serif italic text-primary">
-        {designPrinciples.heading}
-      </h2>
-
-      <div className="flex w-full flex-col">
-        {designPrinciples.principles.map((principle, index) => {
-          const isFirst = index === 0
-          const isLast = index === total - 1
-
-          const borderClass = isLast
-            ? 'outline-1 -outline-offset-1 outline-tertiary rounded-bl-xl rounded-br-xl'
-            : `border-l border-r border-t border-tertiary ${isFirst ? 'rounded-tl-xl rounded-tr-xl' : ''}`
-
-          return (
-            <article
-              key={principle.id}
-              className={`w-full p-4 md:p-6 flex flex-col items-start gap-2 ${borderClass}`}
+    <section id="design-principles" className="scroll-mt-18 bg-black text-white lg:scroll-mt-20">
+      <Container className="flex flex-col gap-8 py-12 md:py-18 lg:gap-16 lg:py-25">
+        <h2 className="text-display-story font-medium">{designPrinciples.heading}</h2>
+        <ol role="list">
+          {designPrinciples.principles.map(({ id, title, description }) => (
+            <li
+              key={id}
+              className="grid gap-2 border-t border-white/25 py-6 lg:grid-cols-2 lg:gap-5 lg:py-8"
             >
-              <div className="flex w-full flex-col items-end gap-2">
-                <span className="text-xl font-medium font-sans text-primary">{principle.id}</span>
-                <h3 className="w-full text-display-sm font-medium font-sans text-black">
-                  {principle.title}
-                </h3>
+              <div className="flex flex-col gap-2 lg:flex-row lg:items-baseline lg:gap-5">
+                <span className="shrink-0 text-sm leading-[1.4] font-medium text-neutral-86 lg:w-15">
+                  {id}
+                </span>
+                <h3 className="text-display-sm font-medium tracking-[-0.01em]">{title}</h3>
               </div>
-              <p className="w-full max-w-200 text-lg md:text-xl font-normal font-sans text-tertiary whitespace-pre-line">
-                {principle.description}
+              <p className="text-base leading-[1.45] whitespace-pre-line text-neutral-86 lg:text-body lg:leading-[1.45]">
+                {description}
               </p>
-            </article>
-          )
-        })}
-      </div>
+            </li>
+          ))}
+        </ol>
+      </Container>
     </section>
   )
 }

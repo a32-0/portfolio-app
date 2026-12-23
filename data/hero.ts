@@ -1,6 +1,6 @@
 export type TimelineEntry = {
-  role: string
   company: string
+  role: string
   dates: string
 }
 
@@ -18,11 +18,11 @@ export const hero: HeroData = {
     "I specialize in systems design, conversational UX, and content design, mostly for products with complicated operations behind them. I've also worked as a researcher and a UX Engineer, so I can follow a product from the first interviews to the front-end.",
   timeline: [
     {
-      role: 'Senior Product Designer',
       company: 'El Puerto de Liverpool',
-      dates: '2026 to present',
+      role: 'Senior Product Designer',
+      dates: '2025 to present',
     },
-    { role: 'Product Designer', company: 'El Puerto de Liverpool', dates: '2025 to 2026' },
-    { role: 'UX Designer and UX Engineer', company: 'Ilum', dates: '2021 to 2025' },
+    { company: 'Catarsis', role: 'Independent Product Designer', dates: '2023 to present' },
+    { company: 'Ilum Prosperity Sherpas', role: 'UX Engineer', dates: '2021 to 2025' },
   ],
 }

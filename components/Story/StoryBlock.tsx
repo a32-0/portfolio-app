@@ -10,18 +10,26 @@ type Props = {
 }
 
 const GRID: Record<Media['kind'], string> = {
-  overlap: 'lg:min-h-215 lg:grid-cols-[560fr_580fr] lg:gap-x-15 lg:pb-18',
-  cover: 'lg:min-h-215 lg:grid-cols-[680fr_520fr] lg:pb-18',
-  panel: 'lg:h-260',
-  phones: 'lg:min-h-215 lg:grid-cols-[480fr_680fr] lg:gap-x-10 lg:pb-18',
-  card: 'lg:min-h-215 lg:grid-cols-[556fr_520fr] lg:gap-x-[10%] lg:pb-18',
+  form: 'lg:grid lg:min-h-179 lg:grid-cols-[560fr_600fr]',
+  chat: 'lg:grid lg:min-h-179 lg:grid-cols-[640fr_520fr]',
+  wide: 'lg:h-224',
+  phone: 'lg:grid lg:min-h-179 lg:grid-cols-[480fr_680fr]',
+  component: 'lg:grid lg:min-h-179 lg:grid-cols-[556fr_604fr]',
 }
 
-const MEDIA_FIRST: Media['kind'][] = ['cover', 'card']
+const MEDIA_ASPECT: Record<Media['kind'], string> = {
+  form: 'aspect-150/179 md:aspect-4/3 lg:aspect-auto',
+  chat: 'aspect-160/179 md:aspect-4/3 lg:aspect-auto',
+  wide: 'aspect-square md:aspect-400/217 lg:aspect-auto lg:min-h-0 lg:flex-1',
+  phone: 'aspect-170/179 md:aspect-4/3 lg:aspect-auto',
+  component: 'aspect-139/179 md:aspect-4/3 lg:aspect-auto',
+}
+
+const MEDIA_FIRST: Media['kind'][] = ['chat', 'component']
 
 export default function StoryBlock({ story }: Props) {
   const { slug, theme, product, meta, headline, media } = story
-  const isPanel = media.kind === 'panel'
+  const isWide = media.kind === 'wide'
 
   const title = (
     <h2 className="text-display-story font-bold text-balance text-(--story-title,var(--color-white))">
@@ -33,22 +41,24 @@ export default function StoryBlock({ story }: Props) {
 
   return (
     <section
-      className={`story-block relative overflow-hidden bg-(--story) text-white [--focus-ring:var(--color-highlight-main)] ${STORY_THEME_CLASS[theme]}`}
+      className={`overflow-hidden bg-(--story) text-white [--focus-ring:var(--color-highlight-main)] ${STORY_THEME_CLASS[theme]}`}
     >
-      <Container
-        className={`flex flex-col gap-8 py-12 md:py-16 lg:pt-18 ${isPanel ? 'lg:gap-20 lg:pb-0' : 'lg:grid'} ${GRID[media.kind]}`}
-      >
+      <Container className="py-12 md:py-16 lg:py-18">
         <div
-          className={
-            isPanel
-              ? 'flex flex-col gap-8 lg:grid lg:grid-cols-[270fr_910fr] lg:gap-5'
-              : `flex flex-col gap-8 lg:justify-between ${MEDIA_FIRST.includes(media.kind) ? 'lg:col-start-2 lg:row-start-1' : ''}`
-          }
+          className={`story-card relative flex flex-col gap-8 ${isWide ? 'lg:gap-20' : 'lg:gap-10'} ${GRID[media.kind]}`}
         >
-          <StoryMeta product={product} meta={meta} />
-          {title}
+          <div
+            className={
+              isWide
+                ? 'flex flex-col gap-8 lg:grid lg:grid-cols-[270fr_910fr] lg:gap-5'
+                : `flex flex-col gap-8 lg:justify-between ${MEDIA_FIRST.includes(media.kind) ? 'lg:col-start-2 lg:row-start-1' : ''}`
+            }
+          >
+            <StoryMeta product={product} meta={meta} />
+            {title}
+          </div>
+          <StoryMedia media={media} className={MEDIA_ASPECT[media.kind]} />
         </div>
-        <StoryMedia media={media} />
       </Container>
     </section>
   )

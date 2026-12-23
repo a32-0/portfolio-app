@@ -1,3 +1,4 @@
+import FigmaActivity from '@/components/Home/FigmaActivity'
 import Intro from '@/components/Home/Intro'
 import StoryBlock from '@/components/Story/StoryBlock'
 import StoryFolder from '@/components/Story/StoryFolder'
@@ -17,6 +18,7 @@ export default function Home() {
           cover: <StoryBlock story={story} />,
         }))}
       />
+      <FigmaActivity />
     </main>
   )
 }

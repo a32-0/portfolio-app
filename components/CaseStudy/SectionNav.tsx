@@ -29,7 +29,7 @@ function SectionList({ items, activeId, onSelect }: ListProps) {
               href={`#${item.id}`}
               onClick={onSelect}
               aria-current={isActive ? 'location' : undefined}
-              className={`block border-l-2 py-2 pr-2 pl-3 text-[1.0625rem] leading-[1.15] transition-colors hover:bg-(--story-faded) hover:text-(--story-nav-hover,var(--story-accent)) ${
+              className={`block border-l-2 py-2 pr-2 pl-3 text-body leading-[1.15] transition-colors hover:bg-(--story-faded) hover:text-(--story-nav-hover,var(--story-accent)) ${
                 isActive
                   ? 'border-(--story-accent) font-bold text-(--story-accent)'
                   : 'border-neutral-86 text-(--story-muted,var(--color-neutral-46))'
@@ -69,7 +69,7 @@ export default function SectionNav({ items }: Props) {
           type="button"
           aria-expanded={isOpen}
           onClick={() => setIsOpen((open) => !open)}
-          className="flex w-full items-center justify-between gap-4 p-4 text-left text-[1.0625rem] md:px-8"
+          className="flex w-full items-center justify-between gap-4 p-4 text-left text-body md:px-8"
         >
           <span className="font-bold text-(--story-accent)">{items[activeIndex]?.label}</span>
           <span className="shrink-0 text-(--story-muted,var(--color-neutral-46))">

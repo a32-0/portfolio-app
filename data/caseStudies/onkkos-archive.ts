@@ -353,4 +353,14 @@ export const onkkosArchive: CaseStudy = {
   ],
   footnote:
     'Source code and releases: github.com/a32-0/onkkos-archive. Launch thread on Steam: "I made a free Warframe companion". Demo traffic from Vercel Web Analytics: launch week is Oct 28 to Nov 4, 2026, and the later week is Nov 6 to 13. Crafting times from the community-maintained @wfcd/items catalog. Player quotes are verbatim from the Steam thread. Tau figures from the app\'s content review of Dec 16, 2026.',
+  footnoteLinks: [
+    {
+      text: 'github.com/a32-0/onkkos-archive',
+      href: 'https://github.com/a32-0/onkkos-archive',
+    },
+    {
+      text: 'I made a free Warframe companion',
+      href: 'https://steamcommunity.com/app/230410/discussions/0/570427373261230765/',
+    },
+  ],
 }

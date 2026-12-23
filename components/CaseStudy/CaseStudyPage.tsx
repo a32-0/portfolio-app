@@ -5,6 +5,7 @@ import { STORY_THEME_CLASS } from '@/data/storyThemes'
 import Container from '@/components/Container'
 import StoryBlock from '@/components/Story/StoryBlock'
 import CaseStudyFigure from './CaseStudyFigure'
+import Footnote from './Footnote'
 import DropCapParagraph from './DropCapParagraph'
 import SectionNav from './SectionNav'
 import StoryHeader from './StoryHeader'
@@ -16,7 +17,7 @@ type Props = {
 
 const SUMMARY_ID = 'tldr'
 const INK = 'text-(--story-ink,var(--color-black))'
-const BODY = 'text-[1.0625rem] leading-[1.4] text-(--story-body,var(--color-neutral-20))'
+const BODY = 'text-body text-(--story-body,var(--color-neutral-20))'
 const ANCHOR = 'scroll-mt-36 lg:scroll-mt-24'
 
 function Metrics({ metrics }: { metrics: CaseStudyMetric[] }) {
@@ -27,9 +28,7 @@ function Metrics({ metrics }: { metrics: CaseStudyMetric[] }) {
           <dt className="text-base leading-[1.4] text-(--story-body,var(--color-neutral-20))">
             {metric.label}
           </dt>
-          <dd className="bg-highlight-main text-[2rem] leading-[1.1] font-medium text-black">
-            {metric.value}
-          </dd>
+          <dd className="bg-highlight-main text-metric font-medium text-black">{metric.value}</dd>
         </div>
       ))}
     </dl>
@@ -65,7 +64,8 @@ function Block({ block }: { block: CaseStudyBlock }) {
 }
 
 export default function CaseStudyPage({ caseStudy, story }: Props) {
-  const { slug, standfirst, opening, summary, metrics, sections, footnote } = caseStudy
+  const { slug, standfirst, opening, summary, metrics, sections, footnote, footnoteLinks } =
+    caseStudy
   const navItems = [
     { id: SUMMARY_ID, label: CASE_STUDY_LABELS.summary },
     ...sections.map(({ id, label }) => ({ id, label })),
@@ -93,7 +93,7 @@ export default function CaseStudyPage({ caseStudy, story }: Props) {
             )}
 
             <section id={SUMMARY_ID} className={`flex flex-col gap-3 ${ANCHOR}`}>
-              <h2 className="text-xl leading-[1.15] font-bold text-(--story-accent)">
+              <h2 className="text-label font-bold text-(--story-accent)">
                 {CASE_STUDY_LABELS.summary}
               </h2>
               <Block block={{ type: 'items', items: summary }} />
@@ -103,8 +103,8 @@ export default function CaseStudyPage({ caseStudy, story }: Props) {
             {sections.map((section) => (
               <section key={section.id} id={section.id} className={`flex flex-col gap-4 ${ANCHOR}`}>
                 <div className="flex flex-col gap-1.5">
-                  <p className="text-xl leading-[1.15] font-bold">{section.label}</p>
-                  <h2 className="text-[2.125rem] leading-[1.15] font-medium">{section.title}</h2>
+                  <p className="text-label font-bold">{section.label}</p>
+                  <h2 className="text-section font-medium">{section.title}</h2>
                 </div>
                 {section.blocks.map((block, index) => (
                   <Block key={index} block={block} />
@@ -112,15 +112,13 @@ export default function CaseStudyPage({ caseStudy, story }: Props) {
               </section>
             ))}
 
-            <p className="text-xs leading-[1.3] text-(--story-muted,var(--color-neutral-46))">
-              {footnote}
-            </p>
+            <Footnote text={footnote} links={footnoteLinks} />
           </div>
         </Container>
       </article>
 
       <Container className="pt-6 pb-6 lg:pt-40 lg:pb-8">
-        <p className="text-xl font-bold lg:text-4xl">{STORY_LABELS.next}</p>
+        <p className="text-xl font-bold lg:text-4xl lg:leading-[1.2]">{STORY_LABELS.next}</p>
       </Container>
       <StoryBlock story={getNextStory(slug)} />
     </main>

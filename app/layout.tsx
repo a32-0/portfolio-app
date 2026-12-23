@@ -2,7 +2,7 @@ import './globals.css'
 import type { Metadata, Viewport } from 'next'
 import Header from '@/components/Header'
 import FooterSection from '@/components/FooterSection'
-import { Inter, Lora } from 'next/font/google'
+import { Inter } from 'next/font/google'
 import Script from 'next/script'
 import { UMAMI_SRC, UMAMI_WEBSITE_ID } from '@/data/analytics'
 import { OG_IMAGE, OG_IMAGES, SITE_DESCRIPTION, SITE_NAME, SITE_URL } from '@/data/metadata'
@@ -12,13 +12,6 @@ import { SpeedInsights } from '@vercel/speed-insights/next'
 const inter = Inter({
   subsets: ['latin'],
   variable: '--font-inter',
-})
-
-const lora = Lora({
-  subsets: ['latin'],
-  style: ['normal', 'italic'],
-  variable: '--font-lora',
-  preload: false,
 })
 
 export const metadata: Metadata = {
@@ -34,7 +27,7 @@ export const metadata: Metadata = {
   publisher: 'Armando Rojano',
   keywords: [
     'Armando Rojano',
-    'Product Designer',
+    'Senior Product Designer',
     'Operational Systems',
     'Conversational Design',
     'Service Design',
@@ -97,7 +90,7 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" data-scroll-behavior="smooth" className={`${inter.variable} ${lora.variable}`}>
+    <html lang="en" data-scroll-behavior="smooth" className={inter.variable}>
       <body>
         <Header />
         {children}

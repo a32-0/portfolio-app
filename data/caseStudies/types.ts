@@ -13,6 +13,7 @@ export type CaseStudyImage = {
   src: string
   width: number
   height: number
+  trimCorners?: boolean
 }
 
 export type CaseStudyNoteLine = {
@@ -75,6 +76,11 @@ export type CaseStudySection = {
   blocks: CaseStudyBlock[]
 }
 
+export type CaseStudyFootnoteLink = {
+  text: string
+  href: string
+}
+
 export type CaseStudy = {
   slug: string
   product: string
@@ -88,6 +94,7 @@ export type CaseStudy = {
   metrics: CaseStudyMetric[]
   sections: CaseStudySection[]
   footnote: string
+  footnoteLinks?: CaseStudyFootnoteLink[]
 }
 
 export type CaseStudyLabels = {

@@ -32,12 +32,12 @@ works with engineering, more on that under "How he works" below.
   guide, message patterns and design system, and was the only designer on its Gemini proof of
   concept. In 2026 he joined the channel's product cell formally.
 
-**Catarsis** · Product Designer, Jul 2023–Present, Remote (ongoing alongside the Liverpool roles).
+**Catarsis** · Independent Product Designer, Jul 2023–Present, Remote (ongoing alongside the Liverpool roles).
 His independent design practice: a space for client work, technical assessments, and
 self-initiated explorations where he owns every decision from research to handoff. End-to-end
-UX design for multiple client products, with repeat client engagement as the consistent
-outcome. Facilitates stakeholder workshops and design critiques, and delivers UX documentation
-and specs for developer handoff.
+UX design for a few small clients. Facilitates stakeholder workshops and design critiques, and
+delivers UX documentation and specs for developer handoff. This is his independent practice. The
+chatbot on this site shares its name.
 
 **Ilum Prosperity Sherpas** · Remote
 - *UX Engineer*, Mar 2024–Jan 2025. Improved design-to-development fidelity by 30% by working

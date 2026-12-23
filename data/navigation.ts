@@ -1,12 +1,12 @@
-import { footerContent } from './footer'
-import { socialLinks } from './social'
+import { emailLink } from './social'
 
 export type NavLink = {
   label: string
   href: string
+  hiddenOnMobile?: boolean
 }
 
 export const navLinks: NavLink[] = [
-  { label: 'Email', href: `mailto:${footerContent.contactEmail}` },
-  ...socialLinks,
+  { ...emailLink, hiddenOnMobile: true },
+  { label: 'About', href: '/about' },
 ]

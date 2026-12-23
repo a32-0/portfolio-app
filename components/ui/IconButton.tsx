@@ -8,17 +8,10 @@ type Props = {
   disabled?: boolean
   className?: string
   size?: 'md' | 'sm'
-  variant?: 'solid' | 'plain'
-  'aria-expanded'?: boolean
 }
 
 const BASE_CLASSES =
-  'flex shrink-0 items-center justify-center rounded-full transition-opacity hover:opacity-80 disabled:pointer-events-none disabled:opacity-40'
-
-const VARIANT_CLASSES = {
-  solid: 'bg-primary text-white',
-  plain: 'bg-transparent text-current',
-}
+  'flex shrink-0 items-center justify-center rounded-full bg-primary text-white transition-opacity hover:opacity-80 disabled:pointer-events-none disabled:opacity-40'
 
 const SIZE_CLASSES = {
   md: 'h-12 w-12',
@@ -33,10 +26,9 @@ export default function IconButton({
   disabled,
   className,
   size = 'md',
-  variant = 'solid',
   ...aria
 }: Props) {
-  const classes = `${BASE_CLASSES} ${VARIANT_CLASSES[variant]} ${SIZE_CLASSES[size]}${className ? ` ${className}` : ''}`
+  const classes = `${BASE_CLASSES} ${SIZE_CLASSES[size]}${className ? ` ${className}` : ''}`
   return (
     <button
       type={type}

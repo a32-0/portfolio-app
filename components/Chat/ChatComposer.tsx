@@ -68,7 +68,7 @@ export default function ChatComposer({
           </IconButton>
         </div>
       </form>
-      <p className="text-chat-text-muted text-center text-xs">{CHAT_DISCLAIMER}</p>
+      <p className="text-chat-text-muted text-center text-xs leading-[1.2]">{CHAT_DISCLAIMER}</p>
     </div>
   )
 }

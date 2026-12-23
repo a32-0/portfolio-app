@@ -12,12 +12,11 @@ export type StoryImage = {
   height: number
 }
 
-export type StoryMedia =
-  | { kind: 'overlap'; back: StoryImage; front: StoryImage }
-  | { kind: 'cover'; image: StoryImage }
-  | { kind: 'panel'; image: StoryImage }
-  | { kind: 'phones'; images: StoryImage[] }
-  | { kind: 'card'; image: StoryImage }
+export type StoryMedia = {
+  kind: 'form' | 'chat' | 'wide' | 'phone' | 'component'
+  image: StoryImage
+  mobileImage?: StoryImage
+}
 
 export type Story = {
   slug: string
@@ -46,36 +45,40 @@ function fromCaseStudy(caseStudy: CaseStudy, hook: string, media: StoryMedia): S
 
 export const stories: Story[] = [
   fromCaseStudy(invoiceLiverpool, 'Ten pages to fill in one form.', {
-    kind: 'overlap',
-    back: { src: `${IMAGES}/invoice-liverpool/home-desktop.png`, width: 2000, height: 1359 },
-    front: { src: `${IMAGES}/invoice-liverpool/fig-4-review.png`, width: 680, height: 1200 },
+    kind: 'form',
+    image: { src: `${IMAGES}/invoice-liverpool/cover-ticket.png`, width: 1440, height: 761 },
   }),
   fromCaseStudy(
     whatsappLiverpool,
     "Over 37,000 chats ended with a message the bot didn't understand.",
     {
-      kind: 'cover',
-      image: { src: `${IMAGES}/whatsapp-liverpool/cover.png`, width: 1020, height: 1019 },
+      kind: 'chat',
+      image: { src: `${IMAGES}/whatsapp-liverpool/cover-welcome.png`, width: 1560, height: 1278 },
     }
   ),
   fromCaseStudy(connectLiverpool, 'One customer case had been open for 2,006 days.', {
-    kind: 'panel',
-    image: { src: `${IMAGES}/connect-liverpool/fig-2-open-folio.png`, width: 1144, height: 774 },
+    kind: 'wide',
+    image: { src: `${IMAGES}/connect-liverpool/cover-folio-v2.png`, width: 2593, height: 796 },
+    mobileImage: {
+      src: `${IMAGES}/connect-liverpool/cover-folio-mobile.png`,
+      width: 1304,
+      height: 420,
+    },
   }),
   fromCaseStudy(onkkosArchive, 'The wiki had every answer except where to start.', {
-    kind: 'phones',
-    images: ['where-to-start', 'whats-new', 'step-by-step'].map((name) => ({
-      src: `${IMAGES}/onkkos-archive/${name}.png`,
-      width: 390,
-      height: 844,
-    })),
+    kind: 'phone',
+    image: { src: `${IMAGES}/onkkos-archive/cover-where-to-start.png`, width: 1170, height: 2532 },
   }),
   fromCaseStudy(
     designAgentLiverpool,
     'The screens looked finished. UX had not made the decisions.',
     {
-      kind: 'card',
-      image: { src: `${IMAGES}/design-agent-liverpool/home-agent.png`, width: 786, height: 1144 },
+      kind: 'component',
+      image: {
+        src: `${IMAGES}/design-agent-liverpool/cover-component.png`,
+        width: 1413,
+        height: 955,
+      },
     }
   ),
 ]

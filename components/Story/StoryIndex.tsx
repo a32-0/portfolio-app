@@ -14,7 +14,7 @@ export default function StoryIndex() {
             <span className="text-xl leading-[1.18] font-semibold tracking-[-0.01em] xl:text-[1.375rem]">
               {hook}
             </span>
-            <span className="shrink-0 text-sm font-medium md:w-60 lg:w-auto">
+            <span className="shrink-0 text-sm leading-[1.2] font-medium md:w-60 lg:w-auto">
               {product} <span aria-hidden="true">→</span>
             </span>
           </Link>

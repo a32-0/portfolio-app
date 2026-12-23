@@ -184,10 +184,32 @@ export const designAgentLiverpool: CaseStudy = {
           type: 'figure',
           figure: {
             number: 3,
+            title: 'Contact center dashboard · December 2026',
             caption:
               'The screens I removed from the dashboard and the rule that came out of the correction. Rebuilt here.',
             content: {
-              kind: 'pending',
+              kind: 'lists',
+              lists: [
+                {
+                  heading: 'Screens the agent added',
+                  items: [
+                    'Attempt 1 of 3',
+                    'Number typed with an error',
+                    'Attempts used up',
+                    'Case logged as no answer',
+                    'End of the day',
+                  ],
+                },
+                {
+                  heading: 'The rule',
+                  items: [
+                    'Add a screen, state or message only when a source explicitly requires it',
+                    'Anything else goes to the designer as a question first',
+                    'Never build it without a yes',
+                    'Every delivery says which line of the source asks for each new scenario',
+                  ],
+                },
+              ],
             },
           },
         },

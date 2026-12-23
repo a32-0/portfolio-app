@@ -49,17 +49,10 @@ function scrollToTabs(root: HTMLElement) {
 
 export default function StoryFolder({ id, items }: Props) {
   const rootRef = useRef<HTMLDivElement>(null)
-  const stackRef = useRef<HTMLDivElement>(null)
   const [firstSlug, setFirstSlug] = useState(() => lastFirstSlug ?? items[0].slug)
 
   const first = items.find((item) => item.slug === firstSlug) ?? items[0]
   const ordered = [first, ...items.filter((item) => item !== first)]
-
-  const loadCovers = () => {
-    stackRef.current?.querySelectorAll('img').forEach((image) => {
-      image.loading = 'eager'
-    })
-  }
 
   const choose = (slug: string) => {
     if (slug !== first.slug) {
@@ -79,12 +72,7 @@ export default function StoryFolder({ id, items }: Props) {
 
   return (
     <div id={id} ref={rootRef} className="scroll-mt-24 bg-white [overflow-anchor:none]">
-      <ul
-        className="hidden overflow-clip lg:grid lg:grid-cols-5"
-        role="list"
-        onPointerEnter={loadCovers}
-        onFocus={loadCovers}
-      >
+      <ul className="hidden overflow-clip lg:grid lg:grid-cols-5" role="list">
         {items.map(({ slug, theme, product, hook }) => (
           <li key={slug} className="flex">
             <button
@@ -96,12 +84,12 @@ export default function StoryFolder({ id, items }: Props) {
               <span className="text-xl leading-[1.18] font-semibold tracking-[-0.01em] xl:text-[1.375rem]">
                 {hook}
               </span>
-              <span className="text-sm font-medium">{product}</span>
+              <span className="text-sm leading-[1.2] font-medium">{product}</span>
             </button>
           </li>
         ))}
       </ul>
-      <div ref={stackRef} className="relative isolate overflow-clip">
+      <div className="relative isolate overflow-clip">
         <div
           aria-hidden="true"
           className={`absolute inset-0 -z-1 bg-(--story) ${STORY_THEME_CLASS[first.theme]}`}

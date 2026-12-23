@@ -93,6 +93,7 @@ export const invoiceLiverpool: CaseStudy = {
                   src: '/images/projects/invoice-liverpool/fig-2-before.png',
                   width: 1144,
                   height: 1648,
+                  trimCorners: true,
                 },
               ],
             },
@@ -128,6 +129,7 @@ export const invoiceLiverpool: CaseStudy = {
                   src: '/images/projects/invoice-liverpool/fig-3-generate.png',
                   width: 1144,
                   height: 582,
+                  trimCorners: true,
                 },
               ],
             },
@@ -171,9 +173,9 @@ export const invoiceLiverpool: CaseStudy = {
               images: [
                 {
                   label: 'Designed, 2025',
-                  src: '/images/projects/invoice-liverpool/fig-4-review.png',
-                  width: 680,
-                  height: 1200,
+                  src: '/images/projects/invoice-liverpool/fig-4-review-v2.png',
+                  width: 1500,
+                  height: 2636,
                 },
               ],
             },

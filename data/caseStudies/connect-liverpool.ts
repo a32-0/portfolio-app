@@ -63,7 +63,7 @@ export const connectLiverpool: CaseStudy = {
               images: [
                 {
                   label: 'Captured by an agent',
-                  src: '/images/projects/connect-liverpool/fig-1-cases.png',
+                  src: '/images/projects/connect-liverpool/fig-1-cases-blurred.png',
                   width: 1144,
                   height: 394,
                 },
@@ -353,9 +353,10 @@ export const connectLiverpool: CaseStudy = {
               images: [
                 {
                   label: 'Designed, May 2025',
-                  src: '/images/projects/connect-liverpool/fig-2-open-folio.png',
+                  src: '/images/projects/connect-liverpool/fig-2-open-folio-v2.png',
                   width: 1144,
                   height: 774,
+                  trimCorners: true,
                 },
               ],
             },
@@ -377,9 +378,10 @@ export const connectLiverpool: CaseStudy = {
               images: [
                 {
                   label: 'Designed, 2025',
-                  src: '/images/projects/connect-liverpool/fig-3-agent-panel.png',
+                  src: '/images/projects/connect-liverpool/fig-3-agent-panel-v2.png',
                   width: 1144,
                   height: 592,
+                  trimCorners: true,
                 },
               ],
             },
