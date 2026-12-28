@@ -12,7 +12,7 @@ export type HeroData = {
 }
 
 export const hero: HeroData = {
-  greeting: "Hi, I'm Armando, a Senior Product Designer.",
+  greeting: "Armando, Senior Product Designer",
   headline: 'I design internal tools and conversational products, down to the rules they run on.',
   intro:
     "I specialize in systems design, conversational UX, and content design, mostly for products with complicated operations behind them. I've also worked as a researcher and a UX Engineer, so I can follow a product from the first interviews to the front-end.",
