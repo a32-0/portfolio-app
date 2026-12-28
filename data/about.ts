@@ -13,7 +13,7 @@ export type AboutSection = {
 }
 
 export const aboutSection: AboutSection = {
-  greeting: "I'm Armando.",
+  greeting: "I'm Armando",
   headline:
     "I help teams turn operational complexity into interfaces that don't feel complicated, without hiding what it takes to run them.",
   portrait: {
